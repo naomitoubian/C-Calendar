@@ -1,0 +1,2999 @@
+<!-- Stitch_Design_Instructions.md -->
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Main Calendar Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        :root {
+            --bg-color: #FAFAFA;
+            --accent-green: #2D5A27;
+            --text-dark: #1E293B;
+            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            --cognitive-low: #E0F2F1;
+            --cognitive-med: #FFF9C4;
+            --cognitive-high: #FFE0B2;
+            --cognitive-crit: #FFCDD2;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="h-screen flex flex-col overflow-hidden bg-[#FAFAFA]">
+<header class="pt-12 pb-4 px-6 flex items-center justify-between bg-white/50 backdrop-blur-md sticky top-0 z-30 border-b border-gray-100">
+<div>
+<h1 class="text-2xl font-bold tracking-tight text-[#1E293B]">Oct 24, Today</h1>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-green-600 text-sm">ecg_heart</span>
+<p class="text-sm font-medium text-green-700 bg-green-50 px-2 py-0.5 rounded-full">Burnout Risk: 12% - Optimal</p>
+</div>
+</div>
+<button class="p-2 rounded-full hover:bg-gray-100 transition-colors">
+<img alt="Profile" class="w-10 h-10 rounded-full border border-gray-200" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgXJr6Bl2xbkhRsDvYBjufwzaaEbzH03_HQlWmUDWubvDNggvspwNmhnTjuOLGRkl5l9vlTI0l7FaF2ZV0Aq9ZPjmneqsJmzOACkJKVOEmT9HdxxISfJBqrWcylUjkUwDkdNG6yDcc3QCD9jtX1Q6QmYqrFkYewQQZyS8XjFYrVUmqV-lPvAzmf-rrA075HF_TrqRokBubZDjD_hw3TqFAx993WrvnbEye__0hCiEqYCU-ZrUNUuQlF9dfWksZ5aWK84Ys62j8W-Q"/>
+</button>
+</header>
+<main class="flex-1 overflow-y-auto scrollbar-hide pb-24 relative">
+<section class="px-6 pt-6 mb-8">
+<div class="flex justify-between items-end mb-4">
+<h2 class="text-lg font-semibold text-[#1E293B]">Smart Queue</h2>
+<span class="text-xs font-medium text-gray-400">Drag to calendar</span>
+</div>
+<div class="flex overflow-x-auto gap-4 pb-4 snap-x scrollbar-hide -mx-6 px-6">
+<div class="min-w-[260px] bg-white p-4 rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-gray-100 snap-center relative group">
+<div class="absolute left-2 top-1/2 -translate-y-1/2 opacity-30">
+<span class="material-symbols-outlined text-gray-400 text-lg">drag_indicator</span>
+</div>
+<div class="pl-6">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-blue-50 text-blue-700 text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">Academic</span>
+<div class="w-2 h-2 rounded-full bg-orange-300" title="High Cognitive Load"></div>
+</div>
+<h3 class="font-medium text-[#1E293B] mb-1">Thesis Research</h3>
+<p class="text-xs text-gray-500">Est. 90 mins</p>
+</div>
+</div>
+<div class="min-w-[260px] bg-white p-4 rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-gray-100 snap-center relative group">
+<div class="absolute left-2 top-1/2 -translate-y-1/2 opacity-30">
+<span class="material-symbols-outlined text-gray-400 text-lg">drag_indicator</span>
+</div>
+<div class="pl-6">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-purple-50 text-purple-700 text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">Work</span>
+<div class="w-2 h-2 rounded-full bg-yellow-200" title="Medium Cognitive Load"></div>
+</div>
+<h3 class="font-medium text-[#1E293B] mb-1">Q4 Strategy Review</h3>
+<p class="text-xs text-gray-500">Est. 45 mins</p>
+</div>
+</div>
+<div class="min-w-[260px] bg-white p-4 rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-gray-100 snap-center relative group">
+<div class="absolute left-2 top-1/2 -translate-y-1/2 opacity-30">
+<span class="material-symbols-outlined text-gray-400 text-lg">drag_indicator</span>
+</div>
+<div class="pl-6">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-green-50 text-green-700 text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">Personal</span>
+<div class="w-2 h-2 rounded-full bg-green-100" title="Low Cognitive Load"></div>
+</div>
+<h3 class="font-medium text-[#1E293B] mb-1">Meditation &amp; Yoga</h3>
+<p class="text-xs text-gray-500">Est. 30 mins</p>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-white rounded-t-3xl shadow-[0_-4px_30px_rgba(0,0,0,0.04)] min-h-screen px-4 pt-6 relative border-t border-gray-50">
+<div class="flex justify-between mb-6 px-2">
+<div class="flex flex-col items-center">
+<span class="text-xs text-gray-400 mb-1">Mon</span>
+<span class="text-sm font-semibold text-gray-400">21</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-xs text-gray-400 mb-1">Tue</span>
+<span class="text-sm font-semibold text-gray-400">22</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-xs text-gray-400 mb-1">Wed</span>
+<span class="text-sm font-semibold text-gray-400">23</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-xs text-[#2D5A27] font-bold mb-1">Thu</span>
+<div class="w-8 h-8 bg-[#2D5A27] text-white rounded-full flex items-center justify-center text-sm font-bold shadow-lg shadow-green-900/20">24</div>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-xs text-gray-400 mb-1">Fri</span>
+<span class="text-sm font-semibold text-gray-400">25</span>
+</div>
+</div>
+<div class="relative space-y-6">
+<div class="absolute w-full border-t-2 border-red-400 z-20 top-[180px] pointer-events-none flex items-center">
+<div class="w-2 h-2 bg-red-400 rounded-full -ml-1"></div>
+<span class="text-[10px] text-red-500 bg-white px-1 ml-1 font-medium">10:15 AM</span>
+</div>
+<div class="flex gap-4 group">
+<span class="text-xs text-gray-400 w-10 text-right pt-2 font-medium">08:00</span>
+<div class="flex-1 bg-white border-l-4 border-gray-200 p-3 rounded-r-xl shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-sm font-semibold text-gray-800">Deep Work: Coding</h4>
+<p class="text-xs text-gray-500 mt-0.5">8:00 - 9:30 AM</p>
+</div>
+<span class="material-symbols-outlined text-gray-400 text-sm">lock</span>
+</div>
+</div>
+</div>
+<div class="flex gap-4">
+<span class="text-xs text-gray-400 w-10 text-right pt-2 font-medium">09:30</span>
+<div class="flex-1 bg-[#F1F8F1] border-l-4 border-[#2D5A27] p-3 rounded-r-xl shadow-sm relative overflow-hidden">
+<div class="absolute right-0 top-0 p-1">
+<span class="material-symbols-outlined text-[#2D5A27] text-sm opacity-50">auto_awesome</span>
+</div>
+<h4 class="text-sm font-semibold text-[#1E293B]">Client Sync</h4>
+<p class="text-xs text-[#2D5A27]/70 mt-0.5">9:30 - 10:30 AM</p>
+<div class="mt-2 flex items-center gap-1.5">
+<div class="w-1.5 h-1.5 rounded-full bg-[#2D5A27]"></div>
+<span class="text-[10px] text-[#2D5A27]/80 italic">Aligned with high-energy window</span>
+</div>
+</div>
+</div>
+<div class="flex gap-4 h-12">
+<span class="text-xs text-gray-400 w-10 text-right pt-2 font-medium">11:00</span>
+<div class="flex-1 border-t border-dashed border-gray-200 mt-3"></div>
+</div>
+<div class="flex gap-4">
+<span class="text-xs text-gray-400 w-10 text-right pt-2 font-medium">12:00</span>
+<div class="flex-1 bg-orange-50/50 border-l-4 border-orange-200 p-3 rounded-r-xl shadow-sm">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-sm font-semibold text-gray-800">Lunch Break</h4>
+<p class="text-xs text-gray-500 mt-0.5">12:00 - 1:00 PM</p>
+</div>
+<span class="material-symbols-outlined text-orange-300 text-sm">lock</span>
+</div>
+</div>
+</div>
+<div class="flex gap-4 pb-20">
+<span class="text-xs text-gray-400 w-10 text-right pt-2 font-medium">13:00</span>
+<div class="flex-1 bg-[#F0F4F8] border-l-4 border-[#1D3557] p-3 rounded-r-xl shadow-sm">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-sm font-semibold text-[#1E293B]">Project Review</h4>
+<p class="text-xs text-[#1D3557]/70 mt-0.5">1:00 - 2:30 PM</p>
+</div>
+<span class="material-symbols-outlined text-[#1D3557] text-sm opacity-50">auto_awesome</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<button class="fixed bottom-6 right-6 bg-[#2D5A27] text-white px-5 py-3 rounded-full shadow-lg hover:shadow-xl hover:bg-[#244a20] transition-all duration-300 flex items-center gap-2 z-40 active:scale-95">
+<span class="material-symbols-outlined text-lg">auto_awesome</span>
+<span class="font-medium text-sm">Optimize Schedule</span>
+</button>
+<nav class="fixed bottom-0 w-full bg-white border-t border-gray-200 pb-6 pt-3 px-6 flex justify-between items-center z-50 text-xs font-medium text-gray-400">
+<div class="flex flex-col items-center gap-1 text-[#2D5A27]">
+<span class="material-symbols-outlined text-2xl fill-1">calendar_month</span>
+<span>Today</span>
+</div>
+<div class="flex flex-col items-center gap-1 hover:text-gray-600 transition-colors">
+<span class="material-symbols-outlined text-2xl">check_circle</span>
+<span>Tasks</span>
+</div>
+<div class="flex flex-col items-center gap-1 hover:text-gray-600 transition-colors">
+<div class="w-10"></div> 
+</div>
+<div class="flex flex-col items-center gap-1 hover:text-gray-600 transition-colors">
+<span class="material-symbols-outlined text-2xl">insights</span>
+<span>Insights</span>
+</div>
+<div class="flex flex-col items-center gap-1 hover:text-gray-600 transition-colors">
+<span class="material-symbols-outlined text-2xl">settings</span>
+<span>Settings</span>
+</div>
+</nav>
+
+</body></html>
+
+<!-- Neuro-Profile Personalization -->
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Neuro-Profile Personalization</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#86C98E", // Updated to baby pastel green
+                        "primary-hover": "#75b87d",
+                        "background-light": "#FAFAFA", // Updated to off-white
+                        "background-dark": "#132111", 
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }input[type=range] {
+            -webkit-appearance: none; 
+            background: transparent; 
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #86C98E;
+            cursor: pointer;
+            margin-top: -10px; 
+            box-shadow: 0 0 10px rgba(134, 201, 142, 0.5);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #e2e8f0;
+            border-radius: 2px;
+        }
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #86C98E;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #86C98E;
+        }
+    </style>
+<style>
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light font-display text-slate-900 min-h-screen flex flex-col items-center justify-center">
+<div class="relative w-full max-w-md h-full min-h-screen flex flex-col bg-background-light overflow-hidden shadow-2xl">
+<div class="flex flex-col gap-2 p-4 pb-2 z-10 bg-background-light/95 backdrop-blur-sm sticky top-0">
+<div class="flex items-center h-8 justify-end">
+</div>
+<div class="flex items-center justify-between">
+<button class="text-slate-900 flex size-12 shrink-0 items-center justify-center rounded-full hover:bg-slate-200 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 24px;">arrow_back</span>
+</button>
+<h2 class="text-slate-900 text-lg font-bold leading-tight tracking-[-0.015em]">Neuro-Profile</h2>
+<button class="flex w-12 items-center justify-center">
+<span class="text-primary text-base font-bold leading-normal tracking-[0.015em]">Help</span>
+</button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-4 pb-24 no-scrollbar">
+<div class="pt-2 pb-6">
+<h1 class="text-slate-900 tracking-tight text-[32px] font-bold leading-tight text-left mb-2">
+                    How does your brain work best?
+                </h1>
+<p class="text-slate-600 text-sm font-medium leading-relaxed">
+                    Customize your cognitive environment to match your current headspace.
+                </p>
+</div>
+<div class="mb-8">
+<h3 class="text-slate-900 text-lg font-bold leading-tight tracking-[-0.015em] mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">psychology</span>
+                    Cognitive Support
+                </h3>
+<div class="flex flex-col gap-4">
+<div class="bg-white rounded-xl p-5 border border-slate-100 shadow-soft">
+<div class="flex items-start justify-between gap-4">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<h4 class="text-slate-900 font-bold text-base">Time Blindness Support</h4>
+<span class="bg-primary/20 text-primary-dark text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wide text-green-700">Popular</span>
+</div>
+<p class="text-slate-500 text-xs leading-relaxed">
+                                    Adds visual countdowns, persistent clocks, and 15m transition buffers between tasks.
+                                </p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0 mt-1">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-14 h-8 bg-slate-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/50 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-7 after:w-7 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<div class="bg-white rounded-xl p-5 border border-slate-100 shadow-soft">
+<div class="flex items-start justify-between gap-4">
+<div class="flex-1">
+<h4 class="text-slate-900 font-bold text-base mb-1">Visual Noise Reduction</h4>
+<p class="text-slate-500 text-xs leading-relaxed">
+                                    Hides decorative elements, gradients, and animations to minimize distraction.
+                                </p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0 mt-1">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-14 h-8 bg-slate-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/50 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-7 after:w-7 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</div>
+</div>
+<div class="mb-8">
+<h3 class="text-slate-900 text-lg font-bold leading-tight tracking-[-0.015em] mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">equalizer</span>
+                    Sensory Input
+                </h3>
+<div class="bg-white rounded-xl p-5 border border-slate-100 shadow-soft mb-6">
+<div class="flex justify-between items-center mb-4">
+<h4 class="text-slate-900 font-bold text-base">Stimulation Level</h4>
+<span class="text-primary font-bold text-sm">Medium</span>
+</div>
+<div class="relative w-full h-12 flex items-center justify-center">
+<div class="w-full relative">
+<input class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer z-20 relative accent-primary" max="3" min="1" step="1" type="range" value="2"/>
+<div class="flex justify-between w-full px-1 absolute top-1/2 -translate-y-1/2 pointer-events-none z-10">
+<div class="w-3 h-3 bg-slate-300 rounded-full"></div>
+<div class="w-3 h-3 bg-slate-300 rounded-full"></div>
+<div class="w-3 h-3 bg-slate-300 rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="flex justify-between text-xs text-slate-400 font-medium mt-1 px-1">
+<span>Low</span>
+<span>Med</span>
+<span>High</span>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<h4 class="text-slate-900 font-bold text-base">Focus Audio</h4>
+<div class="flex gap-3 overflow-x-auto pb-4 no-scrollbar snap-x">
+<div class="snap-center shrink-0 w-36 h-40 rounded-xl bg-white border-2 border-primary relative overflow-hidden flex flex-col justify-end p-3 cursor-pointer shadow-soft">
+<div class="absolute inset-0 opacity-10" style="background: radial-gradient(circle at 50% 0%, #86C98E 0%, transparent 70%);"></div>
+<div class="absolute top-3 right-3 bg-primary text-white rounded-full p-1">
+<span class="material-symbols-outlined text-[16px] block">check</span>
+</div>
+<span class="material-symbols-outlined text-primary mb-auto mt-2 text-[32px]">graphic_eq</span>
+<p class="text-slate-900 font-extrabold text-lg leading-tight">Brown<br/>Noise</p>
+<p class="text-slate-500 text-xs font-semibold mt-1">Deep Focus</p>
+</div>
+<div class="snap-center shrink-0 w-36 h-40 rounded-xl bg-white border border-slate-100 relative overflow-hidden flex flex-col justify-end p-3 cursor-pointer hover:border-primary/50 transition-colors group shadow-soft">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-slate-50/50"></div>
+<span class="material-symbols-outlined text-slate-400 mb-auto mt-2 text-[32px] group-hover:text-primary transition-colors">headphones</span>
+<p class="text-slate-900 font-bold text-lg leading-tight z-10">Binaural<br/>Beats</p>
+<p class="text-slate-500 text-xs font-medium mt-1 z-10">40Hz Gamma</p>
+</div>
+<div class="snap-center shrink-0 w-36 h-40 rounded-xl bg-white border border-slate-100 relative overflow-hidden flex flex-col justify-end p-3 cursor-pointer hover:border-primary/50 transition-colors group shadow-soft">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-slate-50/50"></div>
+<span class="material-symbols-outlined text-slate-400 mb-auto mt-2 text-[32px] group-hover:text-primary transition-colors">music_note</span>
+<p class="text-slate-900 font-bold text-lg leading-tight z-10">Lo-fi<br/>Beats</p>
+<p class="text-slate-500 text-xs font-medium mt-1 z-10">Relaxed Flow</p>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-background-light via-background-light to-transparent pt-12">
+<button class="w-full bg-primary hover:bg-primary-hover text-white font-extrabold text-lg h-14 rounded-full shadow-lg shadow-primary/20 flex items-center justify-center gap-2 transition-transform active:scale-[0.98]">
+<span>Update Neuro-Profile</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+
+</body></html>
+
+<!-- AI Schedule Optimization Preview -->
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Schedule Optimization Preview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2c5926",
+                        "primary-light": "#ebf0ea", // Derived from primary, very light
+                        "primary-dim": "#658560", // Derived from primary, desaturated/dim
+                        "background-light": "#f6f7f6",
+                        "background-dark": "#161d15",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for cleaner mobile look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display min-h-screen flex flex-col overflow-hidden">
+<!-- Header -->
+<header class="flex items-center justify-between p-4 pt-6 pb-2 bg-background-light dark:bg-background-dark z-10 sticky top-0">
+<button class="flex size-10 items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors text-slate-900 dark:text-slate-100">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex flex-col items-center">
+<h2 class="text-lg font-bold leading-tight tracking-tight">Optimization Preview</h2>
+<span class="text-xs font-medium text-primary-dim dark:text-primary/70">AI Analysis Complete</span>
+</div>
+<button class="flex h-10 items-center justify-center rounded-full px-2 text-primary dark:text-primary-light font-bold text-sm">
+            Cancel
+        </button>
+</header>
+<!-- Main Scrollable Content -->
+<main class="flex-1 overflow-y-auto no-scrollbar pb-24">
+<!-- Toggle Switch -->
+<div class="flex px-6 py-4 sticky top-[72px] z-10 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm">
+<div class="flex h-12 w-full items-center justify-center rounded-full bg-primary-light dark:bg-slate-800 p-1 relative shadow-inner">
+<!-- Radio Inputs hidden but functional for state -->
+<label class="group flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-full px-2 has-[:checked]:bg-white dark:has-[:checked]:bg-slate-700 has-[:checked]:shadow-sm transition-all duration-300">
+<span class="truncate text-sm font-semibold text-primary-dim group-has-[:checked]:text-primary dark:text-slate-400 dark:group-has-[:checked]:text-white transition-colors">Original</span>
+<input class="invisible w-0 absolute" name="view-toggle" type="radio" value="Original"/>
+</label>
+<label class="group flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-full px-2 has-[:checked]:bg-white dark:has-[:checked]:bg-slate-700 has-[:checked]:shadow-sm transition-all duration-300">
+<span class="truncate text-sm font-semibold text-primary-dim group-has-[:checked]:text-primary dark:text-slate-400 dark:group-has-[:checked]:text-white transition-colors">AI Proposal</span>
+<input checked="" class="invisible w-0 absolute" name="view-toggle" type="radio" value="AI Proposal"/>
+</label>
+</div>
+</div>
+<!-- Visual Comparison Area (Calendar) -->
+<div class="px-4 pb-2">
+<div class="w-full bg-white dark:bg-slate-800 rounded-xl p-4 shadow-sm border border-slate-100 dark:border-slate-700/50">
+<div class="flex justify-between items-end mb-4 border-b border-slate-100 dark:border-slate-700 pb-2">
+<div>
+<p class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Wednesday, Oct 24</p>
+</div>
+<div class="flex gap-1">
+<span class="size-2 rounded-full bg-primary"></span>
+<span class="size-2 rounded-full bg-primary/40"></span>
+<span class="size-2 rounded-full bg-primary/20"></span>
+</div>
+</div>
+<!-- Abstract Calendar View -->
+<div class="relative w-full aspect-[4/3] flex gap-2">
+<!-- Time Column -->
+<div class="flex flex-col justify-between text-[10px] font-medium text-slate-400 py-1 w-8 text-right pr-2">
+<span>9 AM</span>
+<span>11 AM</span>
+<span>1 PM</span>
+<span>3 PM</span>
+<span>5 PM</span>
+</div>
+<!-- Events Column -->
+<div class="flex-1 relative rounded-lg bg-slate-50 dark:bg-slate-900/50 overflow-hidden">
+<!-- Background Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+<div class="border-b border-slate-200/50 dark:border-slate-700/50 h-full w-full"></div>
+<div class="border-b border-slate-200/50 dark:border-slate-700/50 h-full w-full"></div>
+<div class="border-b border-slate-200/50 dark:border-slate-700/50 h-full w-full"></div>
+<div class="border-b border-slate-200/50 dark:border-slate-700/50 h-full w-full"></div>
+</div>
+<!-- Calendar Blocks (Optimized State) -->
+<!-- Deep Work Block -->
+<div class="absolute top-[5%] left-1 right-1 h-[30%] bg-primary rounded-lg p-2 shadow-sm border-l-4 border-primary-dark">
+<div class="flex items-center gap-1 mb-1">
+<span class="material-symbols-outlined text-[14px] text-white">psychology</span>
+<span class="text-[10px] font-bold text-white">Deep Work</span>
+</div>
+<div class="h-1 w-1/2 bg-white/30 rounded-full"></div>
+</div>
+<!-- Meeting Block -->
+<div class="absolute top-[40%] left-1 right-32 h-[15%] bg-primary/20 dark:bg-primary/30 rounded-lg p-2 border border-primary/10">
+<span class="text-[10px] font-bold text-primary dark:text-primary-light block">Team Sync</span>
+</div>
+<!-- Meeting Block 2 -->
+<div class="absolute top-[40%] right-1 width-[100px] left-[60%] h-[15%] bg-slate-200 dark:bg-slate-700 rounded-lg p-2 opacity-60">
+<span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 block">Lunch</span>
+</div>
+<!-- Focus Block -->
+<div class="absolute top-[60%] left-1 right-1 h-[25%] bg-primary/80 rounded-lg p-2 shadow-sm">
+<div class="flex items-center gap-1 mb-1">
+<span class="material-symbols-outlined text-[14px] text-white">code</span>
+<span class="text-[10px] font-bold text-white">Dev Sprint</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Impact Metrics -->
+<div class="flex w-full gap-3 px-4 py-4 overflow-x-auto no-scrollbar snap-x">
+<div class="flex-1 min-w-[140px] snap-center bg-primary/5 dark:bg-primary/10 border border-primary/10 rounded-2xl p-4 flex flex-col items-center justify-center text-center gap-1">
+<span class="material-symbols-outlined text-primary text-2xl mb-1">timelapse</span>
+<span class="text-xs font-medium text-slate-500 dark:text-slate-400">Focus Time</span>
+<span class="text-lg font-extrabold text-slate-900 dark:text-white">+2h 15m</span>
+</div>
+<div class="flex-1 min-w-[140px] snap-center bg-primary/5 dark:bg-primary/10 border border-primary/10 rounded-2xl p-4 flex flex-col items-center justify-center text-center gap-1">
+<span class="material-symbols-outlined text-primary text-2xl mb-1">bolt</span>
+<span class="text-xs font-medium text-slate-500 dark:text-slate-400">Energy Match</span>
+<span class="text-lg font-extrabold text-slate-900 dark:text-white">94%</span>
+</div>
+<div class="flex-1 min-w-[140px] snap-center bg-red-50 dark:bg-red-900/10 border border-red-100 dark:border-red-900/30 rounded-2xl p-4 flex flex-col items-center justify-center text-center gap-1">
+<span class="material-symbols-outlined text-red-500 text-2xl mb-1">remove_circle_outline</span>
+<span class="text-xs font-medium text-slate-500 dark:text-slate-400">Fragmentation</span>
+<span class="text-lg font-extrabold text-slate-900 dark:text-white">-45%</span>
+</div>
+</div>
+<!-- Suggested Changes List -->
+<div class="px-4 pt-2 pb-6">
+<h3 class="text-slate-900 dark:text-slate-100 text-lg font-bold mb-4 px-2">3 Changes Proposed</h3>
+<div class="flex flex-col gap-3">
+<!-- Card 1 -->
+<div class="flex items-start gap-3 p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700/50">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-xl">fitness_center</span>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-bold text-slate-900 dark:text-slate-100">Moved Gym to 5 PM</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Aligned with your circadian rhythm peak energy dip recovery.</p>
+<div class="flex gap-2 mt-2">
+<span class="inline-flex items-center rounded-md bg-green-50 dark:bg-green-900/30 px-2 py-1 text-[10px] font-medium text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20">Energy Optimization</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="flex items-start gap-3 p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700/50">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-xl">layers</span>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-bold text-slate-900 dark:text-slate-100">Grouped Deep Work</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Consolidated 3 fragmented blocks into a single 4-hour morning session.</p>
+<div class="flex gap-2 mt-2">
+<span class="inline-flex items-center rounded-md bg-blue-50 dark:bg-blue-900/30 px-2 py-1 text-[10px] font-medium text-blue-700 dark:text-blue-400 ring-1 ring-inset ring-blue-700/10">Focus Boost</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="flex items-start gap-3 p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700/50">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-xl">schedule</span>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-bold text-slate-900 dark:text-slate-100">Shortened Stand-up</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Reduced daily sync from 30m to 15m based on historical duration data.</p>
+<div class="flex gap-2 mt-2">
+<span class="inline-flex items-center rounded-md bg-yellow-50 dark:bg-yellow-900/30 px-2 py-1 text-[10px] font-medium text-yellow-800 dark:text-yellow-500 ring-1 ring-inset ring-yellow-600/20">Time Saved</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="h-12"></div> <!-- Spacer -->
+</main>
+<!-- Bottom Action Bar -->
+<div class="fixed bottom-0 left-0 w-full p-4 bg-gradient-to-t from-background-light via-background-light to-transparent dark:from-background-dark dark:via-background-dark pt-12 pb-6 z-20">
+<button class="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white dark:text-white h-14 rounded-full shadow-lg shadow-primary/20 transition-all transform active:scale-[0.98]">
+<span class="material-symbols-outlined">auto_fix_high</span>
+<span class="text-base font-bold tracking-wide">Apply Optimization</span>
+</button>
+</div>
+</body></html>
+
+<!-- Onboarding Brain Profile -->
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Onboarding Brain Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#86C98E", // Updated to baby pastel green
+              "primary-hover": "#75b67d",
+              "background-light": "#FAFAFA", // Updated to solid off-white
+              "background-dark": "#132111",
+              "gold": "#FFD700", // Added for the star
+            },
+            fontFamily: {
+              "display": ["Manrope", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen flex flex-col items-center justify-start text-slate-900 dark:text-slate-100 antialiased overflow-x-hidden transition-colors duration-200">
+<div class="w-full max-w-md mx-auto min-h-screen flex flex-col relative px-6 pt-8 pb-6">
+<div class="flex w-full flex-row items-center justify-center gap-3 py-5 mb-4">
+<div class="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+<div class="h-2 w-8 rounded-full bg-primary shadow-[0_0_10px_rgba(134,201,142,0.5)]"></div>
+<div class="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+<div class="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+</div>
+<header class="mb-8">
+<h1 class="text-3xl md:text-[32px] font-extrabold leading-tight text-slate-900 dark:text-slate-50 tracking-tight mb-3">
+            Tell us about your brain.
+        </h1>
+<p class="text-slate-500 dark:text-slate-400 text-base font-medium leading-relaxed">
+            Select the profile that best describes your daily cognitive rhythm.
+        </p>
+</header>
+<div class="flex-1 flex flex-col gap-4 mb-24">
+<button class="group relative w-full text-left transition-all duration-300 focus:outline-none">
+<div class="absolute inset-0 bg-primary/10 rounded-xl border-2 border-primary shadow-[0_0_15px_rgba(134,201,142,0.15)] z-0"></div>
+<div class="absolute -top-3 -right-3 z-20 bg-white dark:bg-slate-800 rounded-full p-1 shadow-md border border-slate-100 dark:border-slate-700">
+<span class="material-symbols-outlined text-gold text-2xl" style="font-variation-settings: 'FILL' 1;">stars</span>
+</div>
+<div class="relative z-10 flex items-center justify-between gap-4 p-5">
+<div class="flex flex-col gap-1.5 flex-[2]">
+<div class="flex items-center gap-2 mb-1">
+<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary/20 text-green-800 dark:text-green-100">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</span>
+<span class="text-slate-900 dark:text-white text-lg font-bold">ADHD / ADD Focus</span>
+</div>
+<p class="text-slate-600 dark:text-slate-300 text-sm font-medium leading-normal pl-10">Optimized for sprints and dopamine management.</p>
+</div>
+<div class="flex-shrink-0">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm font-bold">check</span>
+</div>
+</div>
+</div>
+</button>
+<button class="group relative w-full text-left transition-all duration-300 focus:outline-none hover:scale-[1.02]">
+<div class="absolute inset-0 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-primary/50 dark:hover:border-primary/50 shadow-sm z-0 transition-colors"></div>
+<div class="relative z-10 flex items-center justify-between gap-4 p-5">
+<div class="flex flex-col gap-1.5 flex-[2]">
+<div class="flex items-center gap-2 mb-1">
+<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400 group-hover:bg-primary/10 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">grid_view</span>
+</span>
+<span class="text-slate-900 dark:text-white text-lg font-bold">Neurotypical Efficiency</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal pl-10">Balanced energy flow for steady output.</p>
+</div>
+<div class="flex-shrink-0">
+<div class="w-6 h-6 rounded-full border-2 border-slate-200 dark:border-slate-600 group-hover:border-primary/50"></div>
+</div>
+</div>
+</button>
+<button class="group relative w-full text-left transition-all duration-300 focus:outline-none hover:scale-[1.02]">
+<div class="absolute inset-0 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-primary/50 dark:hover:border-primary/50 shadow-sm z-0 transition-colors"></div>
+<div class="relative z-10 flex items-center justify-between gap-4 p-5">
+<div class="flex flex-col gap-1.5 flex-[2]">
+<div class="flex items-center gap-2 mb-1">
+<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400 group-hover:bg-primary/10 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">work_history</span>
+</span>
+<span class="text-slate-900 dark:text-white text-lg font-bold">High-Load Professional</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal pl-10">Extreme capacity management for executives.</p>
+</div>
+<div class="flex-shrink-0">
+<div class="w-6 h-6 rounded-full border-2 border-slate-200 dark:border-slate-600 group-hover:border-primary/50"></div>
+</div>
+</div>
+</button>
+</div>
+<div class="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background-light via-background-light to-transparent dark:from-background-dark dark:via-background-dark pointer-events-none z-20 flex justify-center">
+<div class="w-full max-w-md pointer-events-auto">
+<button class="w-full bg-primary hover:bg-primary-hover text-white font-bold text-lg py-4 rounded-full shadow-[0_4px_14px_rgba(134,201,142,0.4)] transition-transform active:scale-95 flex items-center justify-center gap-2">
+                Continue
+                <span class="material-symbols-outlined text-xl">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+
+</body></html>
+
+<!-- Executive Function Toolkit -->
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Executive Function Toolkit</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#13eca4",
+              "background-light": "#f6f8f7",
+              "background-dark": "#10221c",
+              "surface-light": "#ffffff",
+              "surface-dark": "#182c25",
+              "pastel-mint": "#e0f7ef",
+              "pastel-lavender": "#f0eaff",
+              "pastel-peach": "#fff0e6",
+            },
+            fontFamily: {
+              "display": ["Manrope", "sans-serif"],
+              "body": ["Manrope", "sans-serif"],
+            },
+            borderRadius: {
+              "DEFAULT": "1rem", 
+              "lg": "2rem", 
+              "xl": "3rem", 
+              "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 h-full min-h-screen flex flex-col justify-between">
+<!-- Header Section -->
+<div class="px-6 pt-12 pb-4 flex items-center justify-between sticky top-0 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm z-10">
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white transition-colors hover:bg-slate-200 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white transition-colors hover:bg-slate-200 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</div>
+<!-- Main Content -->
+<main class="flex-1 px-6 pb-24 overflow-y-auto">
+<header class="mb-8 mt-2">
+<h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-2">Need a boost?</h1>
+<p class="text-slate-500 dark:text-slate-400 text-lg font-medium leading-relaxed">Select an assistant to get unstuck.</p>
+</header>
+<div class="flex flex-col gap-6">
+<!-- Assistant Card 1: Body Doubling -->
+<div class="group relative overflow-hidden rounded-[2rem] bg-pastel-mint dark:bg-[#1a3830] p-6 transition-all duration-300 hover:shadow-lg hover:scale-[1.01] cursor-pointer">
+<div class="flex flex-col h-full justify-between gap-6">
+<div class="flex justify-between items-start">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-2">
+<span class="flex items-center justify-center w-8 h-8 rounded-full bg-white/60 dark:bg-white/10 text-emerald-600 dark:text-emerald-400">
+<span class="material-symbols-outlined text-[20px]">group</span>
+</span>
+<span class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Co-working</span>
+</div>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-1">Body Double</h3>
+<p class="text-slate-600 dark:text-slate-300 font-medium leading-relaxed">Join a quiet virtual space to work alongside others.</p>
+</div>
+<div class="hidden sm:block w-24 h-24 rounded-full bg-emerald-200/50 dark:bg-emerald-900/30 flex items-center justify-center">
+<!-- Abstract geometric shapes for body doubling -->
+<span class="material-symbols-outlined text-4xl text-emerald-600 dark:text-emerald-400 opacity-80">video_camera_front</span>
+</div>
+</div>
+<div class="flex items-center justify-between mt-2">
+<div class="flex -space-x-3">
+<img alt="User avatar 1" class="w-10 h-10 rounded-full border-2 border-white dark:border-slate-800 object-cover" data-alt="Portrait of a smiling young woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyEZjWORBnCNNoidYOQDfd4R9ZCuRNpQXWf4lv-V3I1onAMAsHOjrGedBUwA5VMYaZNVZ70gAZEBqysiwGHbicAe5F8fpc1aat7tmzrv5hlsm4ewc4SP2E8fECHWIbvkzErJn81a4XYy8bNzIPVqVOYbRRYu5hBB6P-1YR_vxLD6kAr87josAEam4ewZ0EXFoRFHugqJQ04R6n9gd9JcE7-I-LQmt1dLr4mo_ZPMRteM2e3mGE0Q0OrVBe_KM1E9-oByq8ymSTwgk"/>
+<img alt="User avatar 2" class="w-10 h-10 rounded-full border-2 border-white dark:border-slate-800 object-cover" data-alt="Portrait of a young man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwIlwbufSAs9g2IzptNMDAVTV6pMFUTCb6CDT0UbpiA2ilNjdOjFp5Qkg4JHqHqCYI36VFg2-isVAjIhbJZx_s7gK-p8nU9a7U-ZASrvSM2vVKNbxY0B6NuAeYrLHtchtr4tr6ETGofDQLhJVnzP6ua17DNlTbT3bNFA6fgDGR2KE9bhUVeU1sk-pzZcA7578dVDtM7HizftfiBOCb1kNuPu8umec0IEhymxz9kg1l2MPgY2HTk-CADWV3gX6oGz9D9mAjYzexvVU"/>
+<div class="flex items-center justify-center w-10 h-10 rounded-full border-2 border-white dark:border-slate-800 bg-emerald-100 dark:bg-emerald-800 text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                                +12
+                            </div>
+</div>
+<button class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-6 py-3 rounded-full font-bold text-sm transition-transform active:scale-95 flex items-center gap-2">
+                            Join Room <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Assistant Card 2: Dopamine Menu -->
+<div class="group relative overflow-hidden rounded-[2rem] bg-pastel-lavender dark:bg-[#2d2a3d] p-6 transition-all duration-300 hover:shadow-lg hover:scale-[1.01] cursor-pointer">
+<div class="flex flex-col h-full justify-between gap-6">
+<div class="flex justify-between items-start">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-2">
+<span class="flex items-center justify-center w-8 h-8 rounded-full bg-white/60 dark:bg-white/10 text-purple-600 dark:text-purple-400">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+</span>
+<span class="text-xs font-bold uppercase tracking-wider text-purple-700 dark:text-purple-300">Quick Wins</span>
+</div>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-1">Dopamine Menu</h3>
+<p class="text-slate-600 dark:text-slate-300 font-medium leading-relaxed">Quick 5-min rewarding activities to reset your brain.</p>
+</div>
+<div class="hidden sm:block w-24 h-24 rounded-full bg-purple-200/50 dark:bg-purple-900/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-purple-600 dark:text-purple-400 opacity-80">restaurant_menu</span>
+</div>
+</div>
+<div class="flex items-center justify-between mt-2">
+<div class="flex gap-2">
+<span class="px-3 py-1 rounded-full bg-white/50 dark:bg-white/10 text-xs font-semibold text-purple-800 dark:text-purple-200">🎵 Music</span>
+<span class="px-3 py-1 rounded-full bg-white/50 dark:bg-white/10 text-xs font-semibold text-purple-800 dark:text-purple-200">🧘 Stretch</span>
+</div>
+<button class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-6 py-3 rounded-full font-bold text-sm transition-transform active:scale-95 flex items-center gap-2">
+                            Open Menu <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Assistant Card 3: Task Breaking AI -->
+<div class="group relative overflow-hidden rounded-[2rem] bg-pastel-peach dark:bg-[#3d2a20] p-6 transition-all duration-300 hover:shadow-lg hover:scale-[1.01] cursor-pointer">
+<div class="flex flex-col h-full justify-between gap-6">
+<div class="flex justify-between items-start">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-2">
+<span class="flex items-center justify-center w-8 h-8 rounded-full bg-white/60 dark:bg-white/10 text-orange-600 dark:text-orange-400">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+</span>
+<span class="text-xs font-bold uppercase tracking-wider text-orange-700 dark:text-orange-300">AI Assist</span>
+</div>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-1">Task Breaker</h3>
+<p class="text-slate-600 dark:text-slate-300 font-medium leading-relaxed">Overwhelmed? Let AI break one big task into micro-steps.</p>
+</div>
+<div class="hidden sm:block w-24 h-24 rounded-full bg-orange-200/50 dark:bg-orange-900/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-orange-600 dark:text-orange-400 opacity-80">account_tree</span>
+</div>
+</div>
+<div class="flex items-center justify-between mt-2">
+<div class="w-full max-w-[120px] h-1.5 bg-orange-200 dark:bg-orange-900 rounded-full overflow-hidden">
+<div class="h-full bg-orange-500 w-1/3 rounded-full"></div>
+</div>
+<button class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-6 py-3 rounded-full font-bold text-sm transition-transform active:scale-95 flex items-center gap-2 whitespace-nowrap">
+                            Break it Down <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<div class="fixed bottom-24 right-6 z-20">
+<button class="group flex items-center justify-center w-14 h-14 rounded-full bg-primary text-slate-900 shadow-lg shadow-primary/30 transition-all hover:scale-110 active:scale-90">
+<span class="material-symbols-outlined text-3xl">add</span>
+<span class="absolute right-full mr-4 px-3 py-1 bg-slate-900 text-white text-xs font-bold rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                Quick Task
+            </span>
+</button>
+</div>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 w-full bg-white/90 dark:bg-surface-dark/95 border-t border-slate-100 dark:border-slate-800 px-6 pb-6 pt-3 backdrop-blur-md z-30">
+<div class="flex justify-around items-end">
+<a class="flex flex-col items-center gap-1 group" href="#">
+<div class="w-12 h-8 flex items-center justify-center rounded-full group-hover:bg-slate-50 dark:group-hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">calendar_month</span>
+</div>
+<span class="text-[10px] font-bold text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">Calendar</span>
+</a>
+<a class="flex flex-col items-center gap-1 group" href="#">
+<div class="w-12 h-8 flex items-center justify-center rounded-full bg-primary/10 dark:bg-primary/20">
+<span class="material-symbols-outlined text-primary fill-current">home_repair_service</span>
+</div>
+<span class="text-[10px] font-bold text-slate-900 dark:text-white">Toolkit</span>
+</a>
+<a class="flex flex-col items-center gap-1 group" href="#">
+<div class="w-12 h-8 flex items-center justify-center rounded-full group-hover:bg-slate-50 dark:group-hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">person</span>
+</div>
+<span class="text-[10px] font-bold text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>
+
+<!-- Onboarding Integration Sync -->
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Onboarding Integration Sync</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#86C98E", // Updated to baby pastel green
+                        "primary-pastel": "#dcfce0",
+                        "background-light": "#FAFAFA", // Updated to solid off-white
+                        "background-dark": "#112111",
+                        "neutral-surface": "#FFFFFF",
+                        "neutral-surface-dark": "#1A2E1A",
+                        "gold-accent": "#FFC107", // Gold for XP icons
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "1.5rem", "xl": "2rem", "2xl": "2.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>.toggle-checkbox:checked {
+            right: 0;
+            border-color: #86C98E;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #86C98E;
+        }
+    </style>
+<style>
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased overflow-hidden h-screen flex flex-col">
+<div class="h-12 w-full shrink-0"></div>
+<div class="flex-1 flex flex-col px-6 max-w-md mx-auto w-full relative">
+<div class="flex w-full flex-row items-center justify-center gap-2 py-6 shrink-0">
+<div class="h-1.5 w-1.5 rounded-full bg-primary/30"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-primary/30"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-primary/30"></div>
+<div class="h-1.5 w-8 rounded-full bg-primary"></div>
+</div>
+<div class="flex flex-col gap-3 pb-8 shrink-0">
+<h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50 leading-tight">
+                Let's get synced.
+            </h1>
+<p class="text-slate-500 dark:text-slate-400 text-base font-medium leading-relaxed">
+                To tailor schedules to your unique brain type, we need just a few permissions to get started.
+            </p>
+</div>
+<div class="flex-1 overflow-y-auto no-scrollbar pb-24">
+<div class="flex flex-col gap-4">
+<div class="group flex items-center justify-between p-4 bg-white dark:bg-neutral-surface-dark rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 transition-all active:scale-[0.99]">
+<div class="flex items-center gap-4 pr-2 flex-1">
+<div class="flex items-center justify-center rounded-xl bg-primary/10 dark:bg-primary/20 shrink-0 h-12 w-12 text-primary dark:text-primary-pastel">
+<span class="material-symbols-outlined text-[24px]">calendar_month</span>
+</div>
+<div class="flex flex-col justify-center">
+<div class="flex items-center gap-2 mb-1">
+<p class="text-slate-900 dark:text-slate-100 text-base font-bold leading-tight">Sync Calendar</p>
+<div class="flex items-center gap-1 bg-amber-50 dark:bg-amber-900/30 px-2 py-0.5 rounded-full border border-amber-100 dark:border-amber-800/50">
+<span class="material-symbols-outlined text-[14px] text-gold-accent" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="text-[10px] font-bold text-amber-600 dark:text-amber-400">+50 XP</span>
+</div>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm font-medium leading-tight">Connect Google/Apple Calendar to find gaps</p>
+</div>
+</div>
+<div class="shrink-0 relative inline-block w-12 ml-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-transparent appearance-none cursor-pointer transition-all duration-300 ease-in-out left-1 top-1 z-10 checked:translate-x-full peer" id="calendar-toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-8 rounded-full bg-slate-200 dark:bg-slate-700 cursor-pointer transition-colors duration-300 ease-in-out peer-checked:bg-primary" for="calendar-toggle"></label>
+</div>
+</div>
+<div class="group flex items-center justify-between p-4 bg-white dark:bg-neutral-surface-dark rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 transition-all active:scale-[0.99]">
+<div class="flex items-center gap-4 pr-2 flex-1">
+<div class="flex items-center justify-center rounded-xl bg-primary/10 dark:bg-primary/20 shrink-0 h-12 w-12 text-primary dark:text-primary-pastel">
+<span class="material-symbols-outlined text-[24px]">notifications_active</span>
+</div>
+<div class="flex flex-col justify-center">
+<div class="flex items-center gap-2 mb-1">
+<p class="text-slate-900 dark:text-slate-100 text-base font-bold leading-tight">Smart Notifications</p>
+<div class="flex items-center gap-1 bg-amber-50 dark:bg-amber-900/30 px-2 py-0.5 rounded-full border border-amber-100 dark:border-amber-800/50">
+<span class="material-symbols-outlined text-[14px] text-gold-accent" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="text-[10px] font-bold text-amber-600 dark:text-amber-400">+30 XP</span>
+</div>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm font-medium leading-tight">Get gentle nudges when your energy is right</p>
+</div>
+</div>
+<div class="shrink-0 relative inline-block w-12 ml-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-transparent appearance-none cursor-pointer transition-all duration-300 ease-in-out left-1 top-1 z-10 checked:translate-x-full peer" id="notification-toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-8 rounded-full bg-slate-200 dark:bg-slate-700 cursor-pointer transition-colors duration-300 ease-in-out peer-checked:bg-primary" for="notification-toggle"></label>
+</div>
+</div>
+<div class="group flex items-center justify-between p-4 bg-white dark:bg-neutral-surface-dark rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 transition-all active:scale-[0.99]">
+<div class="flex items-center gap-4 pr-2 flex-1">
+<div class="flex items-center justify-center rounded-xl bg-primary/10 dark:bg-primary/20 shrink-0 h-12 w-12 text-primary dark:text-primary-pastel">
+<span class="material-symbols-outlined text-[24px]">do_not_disturb_on</span>
+</div>
+<div class="flex flex-col justify-center">
+<div class="flex items-center gap-2 mb-1">
+<p class="text-slate-900 dark:text-slate-100 text-base font-bold leading-tight">Enable Focus Mode</p>
+<div class="flex items-center gap-1 bg-amber-50 dark:bg-amber-900/30 px-2 py-0.5 rounded-full border border-amber-100 dark:border-amber-800/50">
+<span class="material-symbols-outlined text-[14px] text-gold-accent" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="text-[10px] font-bold text-amber-600 dark:text-amber-400">+100 XP</span>
+</div>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm font-medium leading-tight">Silence distractions during deep work blocks</p>
+</div>
+</div>
+<div class="shrink-0 relative inline-block w-12 ml-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-transparent appearance-none cursor-pointer transition-all duration-300 ease-in-out left-1 top-1 z-10 checked:translate-x-full peer" id="focus-toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-8 rounded-full bg-slate-200 dark:bg-slate-700 cursor-pointer transition-colors duration-300 ease-in-out peer-checked:bg-primary" for="focus-toggle"></label>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background-light via-background-light to-transparent dark:from-background-dark dark:via-background-dark pt-12">
+<button class="w-full flex items-center justify-center gap-2 bg-primary hover:bg-[#76b87e] text-slate-900 font-bold py-4 rounded-full shadow-lg shadow-primary/20 transition-all transform active:scale-95 text-lg">
+                Complete Setup
+                <span class="material-symbols-outlined text-[20px] font-bold">arrow_forward</span>
+</button>
+<p class="text-center text-xs text-slate-400 dark:text-slate-600 mt-4 font-medium">
+                You can change these permissions later in Settings.
+            </p>
+</div>
+</div>
+
+</body></html>
+
+<!-- Onboarding Energy Peaks -->
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Onboarding Energy Peaks</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#86C98E","primary-dark": "#6ba372",
+              "background-light": "#FAFAFA","background-dark": "#132111",
+              "text-primary": "#0f1b0e",
+              "text-secondary": "#5a6e58",
+              "gold": "#FFD700",
+            },
+            fontFamily: {
+              "display": ["Manrope", "sans-serif"]
+            },
+            borderRadius: {
+              "DEFAULT": "1rem", 
+              "lg": "1.5rem", 
+              "xl": "2rem", 
+              "2xl": "3rem", 
+              "full": "9999px"
+            },
+            boxShadow: {
+              'soft': '0 10px 40px -10px rgba(134, 201, 142, 0.15)',
+              'slider': '0 4px 12px rgba(0, 0, 0, 0.1)',
+            }
+          },
+        },
+      }
+    </script>
+<style>input[type=range] {
+            -webkit-appearance: none; 
+            width: 100%; 
+            background: transparent; 
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 32px;
+            width: 32px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 4px solid #86C98E;cursor: pointer;
+            margin-top: -12px; 
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        input[type=range]::-moz-range-thumb {
+            height: 32px;
+            width: 32px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 4px solid #86C98E;cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #eef5ed;
+            border-radius: 9999px;
+        }.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark text-text-primary dark:text-gray-100 min-h-screen flex flex-col justify-between antialiased selection:bg-primary/30">
+<header class="w-full px-6 pt-12 pb-4 flex items-center justify-between">
+<button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-text-secondary">
+<span class="material-symbols-outlined text-[28px]">arrow_back</span>
+</button>
+<div class="flex flex-col items-end">
+<span class="text-xs font-semibold text-primary uppercase tracking-wider mb-1">Step 3 of 4</span>
+<div class="flex gap-1.5">
+<div class="h-1.5 w-1.5 rounded-full bg-primary/30"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-primary/30"></div>
+<div class="h-1.5 w-6 rounded-full bg-primary shadow-[0_0_10px_rgba(134,201,142,0.4)]"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-primary/30"></div>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col px-6 w-full max-w-md mx-auto relative z-10">
+<div class="mt-4 mb-8 text-center">
+<h1 class="text-3xl font-extrabold tracking-tight leading-tight text-text-primary dark:text-white mb-3">
+            When do you feel <br/> most <span class="text-primary relative inline-block">alert?
+                <svg class="absolute w-full h-2 bottom-1 left-0 text-primary/20 -z-10" preserveAspectRatio="none" viewBox="0 0 100 10"><path d="M0 5 Q 50 10 100 5" fill="none" stroke="currentColor" stroke-width="8"></path></svg>
+</span>
+</h1>
+<p class="text-text-secondary dark:text-gray-400 text-base leading-relaxed max-w-xs mx-auto">
+            We align demanding tasks with your biological peak to help you find your natural flow.
+        </p>
+</div>
+<div class="w-full bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-soft border border-gray-100 dark:border-gray-800 mb-6">
+<div class="flex justify-between items-end mb-6">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-text-secondary uppercase tracking-wider mb-1">Energy Profile</span>
+<span class="text-xl font-bold text-text-primary dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">wb_twilight</span>
+                    Afternoon Flow
+                </span>
+</div>
+<div class="flex items-center gap-2 bg-primary/10 px-3 py-1.5 rounded-lg border border-primary/20">
+<span class="text-primary font-bold text-sm">~2:00 PM Peak</span>
+<span class="bg-[#F5E6A3] text-[#8B7D2B] text-[10px] uppercase font-bold px-1.5 py-0.5 rounded flex items-center gap-0.5 border border-[#E6D48F]">
+<span class="material-symbols-outlined text-[10px]">stars</span> Optimal
+                </span>
+</div>
+</div>
+<div class="relative py-4 mb-2">
+<input class="relative z-20 w-full focus:outline-none focus:ring-0" max="100" min="0" type="range" value="65"/>
+<div class="absolute top-1/2 left-0 w-full -translate-y-1/2 flex justify-between px-1 pointer-events-none z-10">
+<div class="h-2 w-0.5 bg-gray-300 dark:bg-gray-700 rounded-full"></div>
+<div class="h-1.5 w-0.5 bg-gray-200 dark:bg-gray-800 rounded-full"></div>
+<div class="h-2 w-0.5 bg-gray-300 dark:bg-gray-700 rounded-full"></div>
+<div class="h-1.5 w-0.5 bg-gray-200 dark:bg-gray-800 rounded-full"></div>
+<div class="h-2 w-0.5 bg-gray-300 dark:bg-gray-700 rounded-full"></div>
+</div>
+</div>
+<div class="flex justify-between text-xs font-semibold text-text-secondary dark:text-gray-500 mt-1">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">wb_sunny</span> Early Bird</span>
+<span class="flex items-center gap-1">Night Owl <span class="material-symbols-outlined text-[16px]">dark_mode</span></span>
+</div>
+</div>
+<div class="flex-1 flex flex-col justify-end min-h-[180px] relative">
+<div class="flex justify-between items-center mb-4 px-2">
+<p class="text-sm font-semibold text-text-primary dark:text-white">Your Suggested Schedule</p>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-xs text-text-secondary">Deep Work</span>
+</div>
+</div>
+<div class="relative h-40 w-full flex items-end justify-between gap-1.5">
+<div class="absolute inset-0 w-full h-full flex flex-col justify-between pointer-events-none opacity-30">
+<div class="w-full border-t border-dashed border-gray-300"></div>
+<div class="w-full border-t border-dashed border-gray-300"></div>
+<div class="w-full border-t border-dashed border-gray-300"></div>
+</div>
+<div class="w-full bg-gray-200 dark:bg-gray-800 rounded-t-sm h-[20%] transition-all duration-500"></div>
+<div class="w-full bg-gray-200 dark:bg-gray-800 rounded-t-sm h-[30%] transition-all duration-500"></div>
+<div class="w-full bg-gray-200 dark:bg-gray-800 rounded-t-sm h-[35%] transition-all duration-500"></div>
+<div class="w-full bg-primary/30 rounded-t-md h-[50%] transition-all duration-500"></div>
+<div class="w-full bg-primary/40 rounded-t-md h-[65%] transition-all duration-500"></div>
+<div class="w-full bg-primary/70 dark:bg-primary/80 rounded-t-lg h-[85%] relative group transition-all duration-500">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-text-primary text-white text-[10px] font-bold py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                    Peak Focus
+                </div>
+</div>
+<div class="w-full bg-primary dark:bg-primary rounded-t-lg h-[95%] shadow-[0_0_15px_rgba(134,201,142,0.5)] transition-all duration-500"></div>
+<div class="w-full bg-primary/70 dark:bg-primary/80 rounded-t-lg h-[80%] transition-all duration-500"></div>
+<div class="w-full bg-primary/40 rounded-t-md h-[60%] transition-all duration-500"></div>
+<div class="w-full bg-gray-200 dark:bg-gray-800 rounded-t-sm h-[40%] transition-all duration-500"></div>
+<div class="w-full bg-gray-200 dark:bg-gray-800 rounded-t-sm h-[30%] transition-all duration-500"></div>
+<div class="w-full bg-gray-200 dark:bg-gray-800 rounded-t-sm h-[20%] transition-all duration-500"></div>
+</div>
+<div class="flex justify-between w-full text-[10px] text-gray-400 mt-2 font-medium uppercase tracking-wider">
+<span>6 AM</span>
+<span>9 AM</span>
+<span>12 PM</span>
+<span>3 PM</span>
+<span>6 PM</span>
+<span>9 PM</span>
+</div>
+</div>
+</main>
+<footer class="w-full p-6 bg-background-light dark:bg-background-dark/95 backdrop-blur-sm z-20 pb-8">
+<button class="w-full bg-primary text-white hover:bg-primary-dark transition-colors h-14 rounded-full font-bold text-lg shadow-lg hover:shadow-xl hover:scale-[1.01] active:scale-[0.98] transition-all flex items-center justify-center gap-2 group">
+        Set Energy Profile
+        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<p class="text-center text-xs text-gray-400 mt-4">This helps us schedule your hardest tasks.</p>
+</footer>
+
+</body></html>
+
+<!-- The Dopamine Menu Builder -->
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dopamine Menu Builder</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#31e619", 
+                        "primary-soft": "#E8F5E9",
+                        "text-charcoal": "#333333",
+                        "background-off-white": "#FAFAFA",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-off-white font-display text-text-charcoal antialiased overflow-hidden">
+<div class="relative flex h-full min-h-screen w-full flex-col max-w-md mx-auto shadow-2xl overflow-hidden bg-background-off-white">
+<div class="h-12 w-full flex items-center justify-between px-6 pt-2 text-text-charcoal">
+<span class="text-xs font-bold opacity-80">9:41</span>
+<div class="flex gap-1">
+<span class="material-symbols-outlined text-[16px]">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-[16px]">wifi</span>
+<span class="material-symbols-outlined text-[16px]">battery_full</span>
+</div>
+</div>
+<header class="flex items-center p-6 pb-2 justify-between sticky top-0 z-10 bg-background-off-white/90 backdrop-blur-md">
+<h1 class="text-2xl font-extrabold tracking-tight leading-none text-text-charcoal">Quick Wins</h1>
+<div class="flex items-center gap-2 bg-white border border-slate-100 rounded-full pl-3 pr-4 py-1.5 shadow-sm">
+<span class="material-symbols-outlined text-green-600 text-xl">bolt</span>
+<p class="text-green-800 text-sm font-bold tracking-wide">1,240 XP</p>
+</div>
+</header>
+<div class="px-6 pb-4">
+<h2 class="text-3xl font-bold leading-tight tracking-tight mt-2 mb-2 text-text-charcoal">Spark momentum with low-friction tasks.</h2>
+<div class="flex items-center gap-2 text-slate-500">
+<span class="material-symbols-outlined text-lg">schedule</span>
+<p class="text-sm font-medium">Est. time: 5-10 mins</p>
+</div>
+</div>
+<main class="flex-1 overflow-y-auto px-4 pb-24 scrollbar-hide">
+<div class="flex flex-col gap-4">
+<div class="group relative overflow-hidden rounded-[2rem] bg-white border border-slate-100 shadow-md transition-all active:scale-[0.98]">
+<div class="absolute inset-0 bg-gradient-to-br from-primary-soft/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex flex-row p-4 gap-4 items-center relative z-10">
+<div class="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-blue-50">
+<img alt="Clear water splashing in a glass" class="h-full w-full object-cover mix-blend-overlay opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLxl4gk4JUEJKVMSb-bp69UGOraFGfBgrL8XyfCl9HiRsfRFxfPiUjLVjjD1ORzxRqKdKt6nftJUsBVIvCMDZnVn3W_XKpHuhK93K1wYWkcPcPzYSIeavCRVrd5Ix4_ndZR7NnvMPK7DTQVXRkWjxCvE1xxMM1U4wA6Fe7axDKR5ckEkLVxpuaIpSZ16Me_JHClzq_bkAQf2j-lddklAI2UwB_wcnLM1pDiOW7w9yWa3Tn24iMdCzQwwSBt-llM5Ap7HITPx24rZ8"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-blue-500 text-4xl">water_drop</span>
+</div>
+</div>
+<div class="flex flex-col flex-1 gap-1">
+<div class="flex justify-between items-start">
+<h3 class="text-lg font-bold text-text-charcoal">Hydrate</h3>
+<span class="inline-flex items-center rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-bold text-green-800 ring-1 ring-inset ring-green-600/10">
+                                    +10 XP
+                                </span>
+</div>
+<p class="text-sm text-slate-500 line-clamp-2">Drink a full glass of water to reboot your system.</p>
+<div class="mt-2 flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-400 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">timer</span> 2m
+                                </span>
+<button class="flex items-center justify-center rounded-full bg-primary-soft h-8 w-24 text-green-900 text-xs font-bold uppercase tracking-wide hover:bg-green-100 transition-colors shadow-sm border border-green-100">
+                                Start
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded-[2rem] bg-white border border-slate-100 shadow-md transition-all active:scale-[0.98]">
+<div class="absolute inset-0 bg-gradient-to-br from-purple-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex flex-row p-4 gap-4 items-center relative z-10">
+<div class="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-purple-50">
+<img alt="Abstract sound waves visualization" class="h-full w-full object-cover mix-blend-overlay opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqXPZp5HgO5-wxGvayGMka89CEaBLDxyS_-Ok5PSa6BYm1AfVWSexj1BXy0HRLedQhcibDeaLFkl8-YMs0THYgnjE1NdBvZ4jdFSPHTQbKxh2K7wbGrRQdtVCwQKMvfG-piCzdr8z3hqDcp8DElGeeoTfHsWF0A2bUZaTgGiwVCzmH95pXt16MOGqwZwxJfkDVs4OOc9EHxlZZHhsVmqmwr6wiNQ1L8EEc_2Bf3XHXI4zT3ExG-W27aY0MK3RRTCrz-DkR7k7tBJs"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-purple-500 text-4xl">headphones</span>
+</div>
+</div>
+<div class="flex flex-col flex-1 gap-1">
+<div class="flex justify-between items-start">
+<h3 class="text-lg font-bold text-text-charcoal">Power Song</h3>
+<span class="inline-flex items-center rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-bold text-green-800 ring-1 ring-inset ring-green-600/10">
+                                    +15 XP
+                                </span>
+</div>
+<p class="text-sm text-slate-500 line-clamp-2">Listen to one high-energy track to boost mood.</p>
+<div class="mt-2 flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-400 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">timer</span> 4m
+                                </span>
+<button class="flex items-center justify-center rounded-full bg-white border border-slate-200 h-8 w-24 text-text-charcoal text-xs font-bold uppercase tracking-wide hover:bg-slate-50 transition-colors shadow-sm">
+                                Play
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded-[2rem] bg-white border border-slate-100 shadow-md transition-all active:scale-[0.98]">
+<div class="absolute inset-0 bg-gradient-to-br from-yellow-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex flex-row p-4 gap-4 items-center relative z-10">
+<div class="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-yellow-50">
+<img alt="Bright sunlight through green leaves" class="h-full w-full object-cover mix-blend-overlay opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDR3d3XFMy-A13MzJ2DI9-TpjXIrlBN7K8r7llj8A1x1nAx-9V8R2SsxqWOdXMEVaAmQ9ZagN6Y2MbbpO7Mx_Jn79kiiw0D9GD18zIo_Zm5TUUWEml6yw7GzwtzS__RY6qpFonZJ5gEOF0A3C8JQ_ewLffpzEKIq46CON9JmCEXuMeu1u8Q___I8bQ3Uoe8aXChlE-ARvT7uIuD6DzU-C66U0dG4Ye2-VkRVvZcAcI4owzyyNMFcNysHWEi33ej5GF-H2kdzZUwabw"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-yellow-600 text-4xl">wb_sunny</span>
+</div>
+</div>
+<div class="flex flex-col flex-1 gap-1">
+<div class="flex justify-between items-start">
+<h3 class="text-lg font-bold text-text-charcoal">Sunlight</h3>
+<span class="inline-flex items-center rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-bold text-green-800 ring-1 ring-inset ring-green-600/10">
+                                    +20 XP
+                                </span>
+</div>
+<p class="text-sm text-slate-500 line-clamp-2">Step outside or look out a window for photons.</p>
+<div class="mt-2 flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-400 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">timer</span> 5m
+                                </span>
+<button class="flex items-center justify-center rounded-full bg-white border border-slate-200 h-8 w-24 text-text-charcoal text-xs font-bold uppercase tracking-wide hover:bg-slate-50 transition-colors shadow-sm">
+                                Go
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded-[2rem] bg-white border border-slate-100 shadow-md transition-all active:scale-[0.98]">
+<div class="absolute inset-0 bg-gradient-to-br from-teal-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex flex-row p-4 gap-4 items-center relative z-10">
+<div class="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-teal-50">
+<img alt="Calm abstract misty landscape" class="h-full w-full object-cover mix-blend-overlay opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBR9OQhM2vN3aZ1jN_paoL5mIoaZEt3TMWECeB6vlz1AxW1wYLsRbdGnqbN-Ur48qNDvgA51ahUdVsCAKU0fLYU6UzEIfHGQEVfeNIaehYhQ-Dslz4Cldc5dRSVo7ALnRNzUrh7NC6a8-W5v5tD7VhM7swLbL_pIM7W1vBO98p4OpODhl7ZTBSHKap9xEGoRQbggoDNzvzijqiYi0SML9MPjBFz0dq-5FDl1J2ulCZujB9BCwCVd1ALGtopuKsCZxz8hSgx_dzRNhE"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-teal-600 text-4xl">air</span>
+</div>
+</div>
+<div class="flex flex-col flex-1 gap-1">
+<div class="flex justify-between items-start">
+<h3 class="text-lg font-bold text-text-charcoal">Box Breath</h3>
+<span class="inline-flex items-center rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-bold text-green-800 ring-1 ring-inset ring-green-600/10">
+                                    +10 XP
+                                </span>
+</div>
+<p class="text-sm text-slate-500 line-clamp-2">Inhale 4s, hold 4s, exhale 4s, hold 4s.</p>
+<div class="mt-2 flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-400 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">timer</span> 2m
+                                </span>
+<button class="flex items-center justify-center rounded-full bg-white border border-slate-200 h-8 w-24 text-text-charcoal text-xs font-bold uppercase tracking-wide hover:bg-slate-50 transition-colors shadow-sm">
+                                Start
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<div class="h-8"></div>
+</div>
+</main>
+<div class="absolute bottom-24 right-6 z-20">
+<button class="flex h-14 w-14 items-center justify-center rounded-full bg-primary-soft border border-green-100 text-green-800 shadow-lg hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+<nav class="absolute bottom-0 w-full z-20 border-t border-slate-200 bg-white pb-6 pt-4 px-6 rounded-t-3xl shadow-[0_-5px_20px_rgba(0,0,0,0.05)]">
+<div class="flex justify-around items-center">
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-3xl text-text-charcoal group-hover:text-green-600 transition-colors">list_alt</span>
+</a>
+<a class="flex flex-col items-center gap-1 group" href="#">
+<div class="h-10 w-10 flex items-center justify-center rounded-full bg-primary-soft group-hover:bg-green-100 transition-colors">
+<span class="material-symbols-outlined text-3xl text-green-700">restaurant_menu</span>
+</div>
+</a>
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-3xl text-slate-300 group-hover:text-green-600 transition-colors">bar_chart</span>
+</a>
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-3xl text-slate-300 group-hover:text-green-600 transition-colors">settings</span>
+</a>
+</div>
+</nav>
+</div>
+
+</body></html>
+
+<!-- Weekly Wins Reflection -->
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Weekly Wins Reflection</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#86C98E","background-light": "#FAFAFA","background-dark": "#162210", 
+                        "surface-dark": "#FFFFFF","text-charcoal": "#333333",
+                        "text-dark": "#1a1a1a",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "1.5rem", "xl": "2rem", "2xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes subtle-pulse {
+            0%, 100% { box-shadow: 0 0 15px 0px rgba(134, 201, 142, 0.2); }
+            50% { box-shadow: 0 0 25px 5px rgba(134, 201, 142, 0.4); }
+        }
+        .glow-pulse {
+            animation: subtle-pulse 3s infinite ease-in-out;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light font-display min-h-screen flex justify-center text-text-charcoal selection:bg-primary selection:text-white">
+<div class="w-full max-w-md bg-background-light min-h-screen flex flex-col relative overflow-hidden shadow-2xl">
+<header class="flex items-center justify-between px-6 pt-12 pb-4 z-10">
+<button class="p-2 rounded-full hover:bg-slate-100 transition-colors text-slate-500">
+<span class="material-symbols-outlined text-[24px]">close</span>
+</button>
+<div class="text-center">
+<p class="text-xs uppercase tracking-widest font-bold text-primary opacity-90 mb-0.5">Weekly Reflection</p>
+<h2 class="text-sm font-medium text-slate-500">Oct 23 - Oct 29</h2>
+</div>
+<button class="p-2 rounded-full hover:bg-slate-100 transition-colors text-slate-500">
+<span class="material-symbols-outlined text-[24px]">share</span>
+</button>
+</header>
+<main class="flex-1 overflow-y-auto no-scrollbar pb-24 px-6">
+<section class="flex flex-col items-center justify-center py-8">
+<div class="relative group">
+<div class="absolute inset-0 bg-primary/20 rounded-full blur-2xl transform scale-150 group-hover:bg-primary/30 transition-all duration-700"></div>
+<div class="relative flex flex-col items-center justify-center w-48 h-48 rounded-full border-[6px] border-primary/20 bg-white glow-pulse shadow-sm">
+<svg class="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 100 100">
+<circle class="text-primary" cx="50" cy="50" fill="transparent" r="46" stroke="currentColor" stroke-dasharray="289" stroke-dashoffset="40" stroke-linecap="round" stroke-width="6"></circle>
+</svg>
+<div class="flex flex-col items-center z-10">
+<span class="text-6xl font-extrabold text-text-dark tracking-tight">12</span>
+<span class="text-sm font-bold text-primary uppercase tracking-wider mt-1">Total Wins</span>
+</div>
+</div>
+<div class="absolute -top-2 -right-2 bg-primary text-white p-2 rounded-full shadow-lg transform rotate-12 animate-bounce" style="animation-duration: 3s;">
+<span class="material-symbols-outlined text-[24px] font-bold">celebration</span>
+</div>
+</div>
+<h1 class="mt-8 text-3xl font-extrabold text-center leading-tight text-text-dark">
+                You Crushed It! <span class="inline-block hover:animate-spin">🎉</span>
+</h1>
+<p class="text-slate-500 text-center mt-2 max-w-[80%]">
+                Focused energy unlocked massive progress this week.
+            </p>
+</section>
+<section class="grid grid-cols-2 gap-4 mt-6">
+<div class="bg-white rounded-xl p-5 border border-slate-100 shadow-md flex flex-col items-center text-center relative overflow-hidden group hover:shadow-lg transition-all">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="w-10 h-10 rounded-full bg-orange-500/10 text-orange-400 flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-[24px] filled">local_fire_department</span>
+</div>
+<div class="relative z-10">
+<p class="text-2xl font-bold text-text-dark">5 Wks</p>
+<p class="text-xs text-slate-400 font-medium uppercase tracking-wide mt-1">Streak</p>
+</div>
+</div>
+<div class="bg-white rounded-xl p-5 border border-slate-100 shadow-md flex flex-col items-center text-center relative overflow-hidden group hover:shadow-lg transition-all">
+<div class="absolute inset-0 bg-gradient-to-bl from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="w-10 h-10 rounded-full bg-primary/20 text-primary flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-[24px]">bolt</span>
+</div>
+<div class="relative z-10">
+<p class="text-2xl font-bold text-text-dark">92%</p>
+<p class="text-xs text-slate-400 font-medium uppercase tracking-wide mt-1">Efficiency</p>
+</div>
+</div>
+</section>
+<section class="mt-8">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold text-text-dark">Top Highlights</h3>
+<button class="text-xs font-bold text-primary hover:text-primary/80 transition-colors">View All</button>
+</div>
+<div class="space-y-3">
+<div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex items-center gap-4 hover:shadow-md transition-all cursor-default group">
+<div class="h-12 w-12 rounded-full bg-blue-500/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-blue-500 text-[24px]">rocket_launch</span>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-text-dark">Project Alpha Launch</h4>
+<p class="text-sm text-slate-500">Deep Work • 4hrs focused</p>
+</div>
+<div class="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">check</span>
+</div>
+</div>
+<div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex items-center gap-4 hover:shadow-md transition-all cursor-default group">
+<div class="h-12 w-12 rounded-full bg-purple-500/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-purple-500 text-[24px]">self_improvement</span>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-text-dark">Morning Meditation</h4>
+<p class="text-sm text-slate-500">Habit • 5x this week</p>
+</div>
+<div class="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">check</span>
+</div>
+</div>
+<div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex items-center gap-4 hover:shadow-md transition-all cursor-default group">
+<div class="h-12 w-12 rounded-full bg-emerald-500/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-emerald-500 text-[24px]">inbox</span>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-text-dark">Inbox Zero</h4>
+<p class="text-sm text-slate-500">Admin • Cleared 42 items</p>
+</div>
+<div class="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">check</span>
+</div>
+</div>
+</div>
+</section>
+<section class="mt-8 mb-6">
+<h3 class="text-lg font-bold text-text-dark mb-4">Next Week's Intention</h3>
+<div class="bg-white rounded-2xl p-2 border border-slate-100 shadow-sm focus-within:border-primary/50 focus-within:shadow-md transition-all flex flex-col gap-2 relative">
+<textarea class="bg-transparent border-0 text-text-dark placeholder:text-slate-400 focus:ring-0 resize-none p-4 min-h-[100px] text-lg font-medium" placeholder="One thing I want to focus on..."></textarea>
+<div class="flex justify-end p-2">
+<button class="bg-primary text-white font-bold py-2 px-6 rounded-full hover:bg-opacity-90 transition-all flex items-center gap-2 shadow-lg shadow-primary/20">
+<span>Commit</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<nav class="bg-white border-t border-slate-100 px-6 pb-6 pt-3 z-20 shadow-[0_-5px_15px_-5px_rgba(0,0,0,0.05)]">
+<div class="flex justify-between items-end">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400 hover:text-primary transition-colors group" href="#">
+<div class="flex h-8 items-center justify-center group-hover:-translate-y-1 transition-transform">
+<span class="material-symbols-outlined text-[24px]">home</span>
+</div>
+<span class="text-[10px] font-bold">Home</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400 hover:text-primary transition-colors group" href="#">
+<div class="flex h-8 items-center justify-center group-hover:-translate-y-1 transition-transform">
+<span class="material-symbols-outlined text-[24px]">calendar_month</span>
+</div>
+<span class="text-[10px] font-bold">Plan</span>
+</a>
+<div class="flex flex-1 flex-col items-center justify-end -mt-8">
+<a class="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-primary/30 hover:scale-105 transition-transform" href="#">
+<span class="material-symbols-outlined text-[28px]">bar_chart</span>
+</a>
+<span class="text-[10px] font-bold text-slate-500 mt-1">Review</span>
+</div>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400 hover:text-primary transition-colors group" href="#">
+<div class="flex h-8 items-center justify-center group-hover:-translate-y-1 transition-transform">
+<span class="material-symbols-outlined text-[24px]">chat_bubble</span>
+</div>
+<span class="text-[10px] font-bold">Journal</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400 hover:text-primary transition-colors group" href="#">
+<div class="flex h-8 items-center justify-center group-hover:-translate-y-1 transition-transform">
+<span class="material-symbols-outlined text-[24px]">person</span>
+</div>
+<span class="text-[10px] font-bold">Profile</span>
+</a>
+</div>
+</nav>
+</div>
+
+</body></html>
+
+<!-- Visual Goal Quest Board -->
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Visual Goal Quest Board - Gold Rewards</title>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#86C98E", 
+                        "primary-dark": "#6ba872",
+                        "background-base": "#FAFAFA",
+                        "surface-white": "#ffffff",
+                        "gold": "#D4AF37", 
+                        "gold-light": "#F3E5AB",
+                        "gold-dark": "#B4941F",
+                        "text-main": "#2D3748",
+                        "text-muted": "#718096",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        "soft": "0 4px 20px -2px rgba(134, 201, 142, 0.15)",
+                        "glow": "0 0 15px rgba(134, 201, 142, 0.4)",
+                        "gold-glow": "0 0 12px rgba(212, 175, 55, 0.4)",
+                        "gold-halo": "0 0 0 4px rgba(212, 175, 55, 0.15)",
+                    },
+                    backgroundImage: {
+                        "metallic-gold": "linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #B4941F 100%)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(134, 201, 142, 0.4); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(134, 201, 142, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(134, 201, 142, 0); }
+        }
+        .animate-pulse-ring {
+            animation: pulse-ring 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        }
+        .path-active {
+            stroke-dasharray: 10;
+            animation: dash 30s linear infinite;
+        }
+        @keyframes dash {
+            to { stroke-dashoffset: -1000; }
+        }
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-base text-text-main font-display antialiased overflow-hidden h-screen w-full flex flex-col relative">
+<header class="flex-none z-30 pt-12 pb-4 px-6 bg-surface-white/90 backdrop-blur-md border-b border-gray-100 shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="relative">
+<div class="h-12 w-12 rounded-full overflow-hidden border-2 border-primary p-0.5 bg-white">
+<img alt="User Avatar" class="h-full w-full rounded-full object-cover" data-alt="User profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhOv0G1foucfGtDimFX5mIwdLknEvDFGsQHYc_A0N3MGWNZLmmcH07cUIX2ZecXybUDmwODxy55x_xgoojzr8X7jbNIoKQ2_JrqakSGX5yGHSpRj7pAZ23xnY7lGw7M9vNNPoay7QnPrzLAO0ZNfhPEUQnMniP8Ldx32BidCsUgYyTemYc7S8ZGMxAsgbfTJmmeWsVFujW5bF_p9xzZ-1PKCI2GLgHxweNVgNvtnppzGBZP8qfBa2rD2C8F9KH2wGxPBBhQNd31eA"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-gradient-to-br from-[#F3E5AB] via-[#D4AF37] to-[#B4941F] border border-white text-[10px] text-white px-2 py-0.5 rounded-full font-bold shadow-sm flex items-center gap-0.5">
+                    Lvl 12
+                </div>
+</div>
+<div class="flex flex-col">
+<h1 class="text-lg font-bold leading-tight text-text-main">Strategist</h1>
+<div class="flex items-center gap-2">
+<div class="h-1.5 w-24 bg-gray-100 rounded-full overflow-hidden border border-gray-200">
+<div class="h-full bg-gradient-to-r from-[#D4AF37] to-[#F3E5AB] w-[65%] shadow-[0_0_10px_rgba(212,175,55,0.5)]"></div>
+</div>
+<span class="text-xs text-[#B4941F] font-bold">1,250 XP</span>
+</div>
+</div>
+</div>
+<button class="flex items-center justify-center h-10 w-10 rounded-full bg-white border border-gray-100 text-text-muted hover:bg-gray-50 hover:text-gold transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+</div>
+</header>
+<main class="flex-1 overflow-auto relative scrollbar-hide bg-background-base">
+<div class="absolute inset-0 z-0 opacity-[0.4]" style="background-image: radial-gradient(#cbd5e0 1px, transparent 1px); background-size: 24px 24px;"></div>
+<div class="min-h-[800px] w-full p-6 relative z-10">
+<svg class="absolute inset-0 w-full h-full pointer-events-none z-0" style="overflow: visible;">
+<defs>
+<linearGradient id="grad1" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#86C98E;stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:#86C98E;stop-opacity:0.2"></stop>
+</linearGradient>
+</defs>
+<path class="opacity-100" d="M190,80 C190,150 190,150 190,180" fill="none" stroke="#86C98E" stroke-linecap="round" stroke-width="4"></path>
+<path class="path-active" d="M190,230 C190,280 100,280 100,340" fill="none" stroke="#86C98E" stroke-linecap="round" stroke-width="3"></path>
+<path class="opacity-30" d="M190,230 C190,280 280,280 280,340" fill="none" stroke="#cbd5e0" stroke-linecap="round" stroke-width="2"></path>
+<path class="opacity-60" d="M100,390 C100,440 60,440 60,500" fill="none" stroke="#86C98E" stroke-dasharray="6 6" stroke-linecap="round" stroke-width="2"></path>
+<path class="opacity-50" d="M60,550 C60,580 60,580 60,620" fill="none" stroke="#D4AF37" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+<div class="absolute left-1/2 -translate-x-1/2 top-20 flex flex-col items-center gap-2 w-32">
+<div class="relative group">
+<span class="material-symbols-outlined text-gold absolute -top-3 -right-2 text-[14px] animate-pulse">spark</span>
+<span class="material-symbols-outlined text-gold/60 absolute bottom-1 -left-3 text-[10px] animate-pulse delay-100">star</span>
+<div class="h-14 w-14 rounded-full bg-white border-2 border-primary flex items-center justify-center shadow-soft z-10 ring-2 ring-[#F3E5AB]/50 ring-offset-2">
+<span class="material-symbols-outlined text-primary text-2xl">flag</span>
+</div>
+<div class="absolute -bottom-2 -right-2 bg-gradient-to-br from-[#F3E5AB] via-[#D4AF37] to-[#B4941F] text-white rounded-full h-6 w-6 flex items-center justify-center border-2 border-white shadow-md z-20">
+<span class="material-symbols-outlined text-[14px] font-bold drop-shadow-sm">verified</span>
+</div>
+</div>
+<span class="text-xs font-bold text-text-main tracking-wide text-center bg-white/90 px-3 py-1 rounded-full backdrop-blur-sm border border-gold/20 shadow-sm text-gold-dark">Health Journey</span>
+</div>
+<div class="absolute left-1/2 -translate-x-1/2 top-[180px] flex flex-col items-center gap-2 w-32">
+<div class="relative">
+<span class="material-symbols-outlined text-gold absolute -top-1 -right-3 text-[10px] animate-pulse">star</span>
+<div class="h-12 w-12 rounded-full bg-white border border-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary text-xl">water_drop</span>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-gradient-to-br from-[#F3E5AB] via-[#D4AF37] to-[#B4941F] text-white rounded-full h-5 w-5 flex items-center justify-center border border-white shadow-sm">
+<span class="material-symbols-outlined text-[12px] font-bold drop-shadow-sm">star</span>
+</div>
+</div>
+<span class="text-[10px] font-medium text-text-muted text-center">Hydration</span>
+</div>
+<div class="absolute left-[100px] -translate-x-1/2 top-[340px] flex flex-col items-center gap-2 z-20 w-40">
+<div class="absolute -top-14 bg-white border border-gray-100 px-3 py-2 rounded-xl shadow-lg flex flex-col items-center min-w-[120px]">
+<span class="text-xs font-bold text-text-main">Gym 3x Week</span>
+<div class="w-full bg-gray-100 h-1.5 mt-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-2/3"></div>
+</div>
+<span class="text-[10px] text-text-muted mt-1">2/3 sessions</span>
+<div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-b border-r border-gray-100 rotate-45"></div>
+</div>
+<div class="relative">
+<div class="absolute inset-0 rounded-full animate-pulse-ring bg-primary/20"></div>
+<div class="relative h-16 w-16 flex items-center justify-center bg-white rounded-full border-2 border-primary shadow-glow">
+<svg class="absolute inset-0 transform -rotate-90" height="64" width="64">
+<circle cx="32" cy="32" fill="transparent" r="30" stroke="rgba(134, 201, 142, 0.1)" stroke-width="3"></circle>
+<circle cx="32" cy="32" fill="transparent" r="30" stroke="#86C98E" stroke-dasharray="188.4" stroke-dashoffset="62" stroke-linecap="round" stroke-width="3"></circle>
+</svg>
+<span class="material-symbols-outlined text-primary text-2xl">fitness_center</span>
+</div>
+</div>
+</div>
+<div class="absolute left-[280px] -translate-x-1/2 top-[340px] flex flex-col items-center gap-2 w-32 opacity-60">
+<div class="h-12 w-12 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center">
+<span class="material-symbols-outlined text-gray-400 text-xl">self_improvement</span>
+</div>
+<span class="text-[10px] font-medium text-gray-400 text-center">Meditation</span>
+<span class="text-[9px] text-gray-500 bg-gray-200/50 px-1.5 py-0.5 rounded">Lvl 5 Req</span>
+</div>
+<div class="absolute left-[60px] -translate-x-1/2 top-[500px] flex flex-col items-center gap-2 w-32 opacity-70">
+<div class="h-12 w-12 rounded-full bg-white border border-dashed border-gray-300 flex items-center justify-center">
+<span class="material-symbols-outlined text-gray-400 text-xl">directions_run</span>
+</div>
+<span class="text-[10px] font-medium text-text-muted text-center">Run 5k</span>
+</div>
+<div class="absolute left-[60px] -translate-x-1/2 top-[620px] flex flex-col items-center gap-2 z-10">
+<div class="relative group cursor-pointer transition-transform hover:scale-110">
+<div class="absolute inset-0 bg-gold blur-lg opacity-30 rounded-full animate-pulse"></div>
+<div class="h-14 w-14 clip-hexagon bg-gradient-to-br from-[#F3E5AB] via-[#D4AF37] to-[#B4941F] flex items-center justify-center border-2 border-white shadow-lg" style="clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);">
+<span class="material-symbols-outlined text-white text-2xl drop-shadow-md">redeem</span>
+</div>
+<div class="absolute -top-1 -right-1">
+<span class="material-symbols-outlined text-gold text-sm animate-bounce drop-shadow-sm">star</span>
+</div>
+</div>
+<span class="text-[10px] font-bold text-[#B4941F] tracking-widest uppercase bg-white/70 px-2 rounded-full border border-[#F3E5AB]">Mastery</span>
+</div>
+</div>
+</main>
+<button class="absolute bottom-24 right-6 h-14 w-14 rounded-full bg-primary hover:bg-primary-dark text-white shadow-[0_0_15px_rgba(212,175,55,0.4)] flex items-center justify-center transition-transform active:scale-95 z-40 border-2 border-transparent hover:border-[#F3E5AB]">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+<div class="absolute bottom-24 left-6 h-24 w-24 bg-white/90 border border-gray-200 rounded-lg p-2 z-30 pointer-events-none shadow-sm backdrop-blur-sm">
+<div class="w-full h-full relative opacity-50">
+<div class="absolute top-2 left-1/2 -translate-x-1/2 w-1 h-1 bg-gray-400 rounded-full"></div>
+<div class="absolute top-8 left-1/2 -translate-x-1/2 w-0.5 h-6 bg-gray-300"></div>
+<div class="absolute top-14 left-1/3 w-2 h-2 bg-primary rounded-full animate-pulse border border-white"></div>
+<div class="absolute top-14 right-1/3 w-1 h-1 bg-gray-400 rounded-full"></div>
+</div>
+<span class="absolute bottom-1 right-1 text-[8px] text-gray-400 font-bold tracking-wider">MAP</span>
+</div>
+<nav class="flex-none z-50 border-t border-gray-100 bg-white px-4 pb-6 pt-2 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+<div class="flex gap-2">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 rounded-full text-primary group" href="#">
+<div class="bg-primary/10 rounded-xl px-4 py-1 transition-colors">
+<span class="material-symbols-outlined text-[24px] filled">map</span>
+</div>
+<p class="text-primary text-xs font-medium leading-normal tracking-[0.015em]">Quests</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-gray-400 group hover:text-primary transition-colors" href="#">
+<div class="group-hover:bg-primary/5 rounded-xl px-4 py-1 transition-colors">
+<span class="material-symbols-outlined text-[24px]">calendar_today</span>
+</div>
+<p class="text-xs font-medium leading-normal tracking-[0.015em]">Calendar</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-gray-400 group hover:text-primary transition-colors" href="#">
+<div class="group-hover:bg-primary/5 rounded-xl px-4 py-1 transition-colors">
+<span class="material-symbols-outlined text-[24px]">psychology</span>
+</div>
+<p class="text-xs font-medium leading-normal tracking-[0.015em]">Focus</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-gray-400 group hover:text-primary transition-colors" href="#">
+<div class="group-hover:bg-primary/5 rounded-xl px-4 py-1 transition-colors">
+<span class="material-symbols-outlined text-[24px]">person</span>
+</div>
+<p class="text-xs font-medium leading-normal tracking-[0.015em]">Profile</p>
+</a>
+</div>
+</nav>
+</body></html>
+
+<!-- Stitch_Design_Instructions.md -->
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>C-Cal Insights Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        :root {
+            --bg-canvas: #F5F5F7;
+            --bg-card: #FFFFFF;
+            --text-primary: #1E293B;
+            --text-secondary: #64748B;
+            --accent-primary: #1D3557;
+            --accent-secondary: #2D5A27;
+            --accent-terracotta: #E07A5F;
+            --chart-load: #E07A5F;
+            --chart-capacity: #2D5A27;
+            --ring-water: #93C5FD;
+            --ring-meal: #FDE68A;
+            --ring-move: #86EFAC;
+            --burnout-green: #86C98E;
+        }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+        }
+        .chart-gradient-load {
+            background: linear-gradient(180deg, rgba(224, 122, 95, 0.2) 0%, rgba(224, 122, 95, 0) 100%);
+        }
+        .chart-gradient-capacity {
+            background: linear-gradient(180deg, rgba(45, 90, 39, 0.15) 0%, rgba(45, 90, 39, 0) 100%);
+        }.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased min-h-screen flex flex-col items-center justify-center py-8">
+<div class="w-full max-w-[375px] h-[812px] bg-[var(--bg-canvas)] shadow-2xl overflow-hidden relative rounded-[40px] border-[8px] border-white flex flex-col">
+<div class="h-12 w-full flex justify-between items-center px-6 pt-3 z-20">
+<span class="text-sm font-semibold text-slate-800">9:41</span>
+<div class="flex gap-1.5 items-center">
+<span class="material-symbols-outlined text-[18px] text-slate-800">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-[18px] text-slate-800">wifi</span>
+<span class="material-symbols-outlined text-[18px] text-slate-800">battery_full</span>
+</div>
+</div>
+<header class="px-6 py-4 flex justify-between items-center">
+<div>
+<h1 class="text-xl font-semibold text-[var(--text-primary)]">Insights</h1>
+<p class="text-xs text-[var(--text-secondary)] font-medium">Oct 12 — Wellness Report</p>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-white shadow-sm text-[var(--text-primary)] hover:bg-slate-50 transition">
+<span class="material-symbols-outlined">calendar_today</span>
+</button>
+</header>
+<main class="flex-1 overflow-y-auto no-scrollbar px-6 pb-24 space-y-6">
+<section class="bg-[var(--bg-card)] rounded-2xl p-6 shadow-sm border border-slate-100">
+<div class="flex justify-between items-center mb-4">
+<h2 class="text-sm font-semibold text-[var(--text-primary)] tracking-wide">Cognitive Load</h2>
+<div class="flex gap-2">
+<span class="flex items-center text-[10px] text-[var(--text-secondary)]"><div class="w-2 h-2 rounded-full bg-[var(--chart-load)] mr-1"></div> Load</span>
+<span class="flex items-center text-[10px] text-[var(--text-secondary)]"><div class="w-2 h-2 rounded-full bg-[var(--chart-capacity)] mr-1"></div> Capacity</span>
+</div>
+</div>
+<div class="h-32 w-full relative">
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-30">
+<div class="border-b border-dashed border-slate-200 w-full h-0"></div>
+<div class="border-b border-dashed border-slate-200 w-full h-0"></div>
+<div class="border-b border-dashed border-slate-200 w-full h-0"></div>
+</div>
+<svg class="w-full h-full absolute top-0 left-0 drop-shadow-sm" preserveAspectRatio="none" viewBox="0 0 100 40">
+<path d="M0,25 C15,25 25,10 50,12 C75,14 85,20 100,18 V40 H0 Z" fill="url(#gradCap)" opacity="0.4"></path>
+<path d="M0,25 C15,25 25,10 50,12 C75,14 85,20 100,18" fill="none" stroke="var(--chart-capacity)" stroke-width="0.8"></path>
+<path d="M0,30 C15,28 30,35 50,22 C70,10 85,15 100,10 V40 H0 Z" fill="url(#gradLoad)" opacity="0.4"></path>
+<path d="M0,30 C15,28 30,35 50,22 C70,10 85,15 100,10" fill="none" stroke="var(--chart-load)" stroke-width="0.8"></path>
+<defs>
+<linearGradient id="gradCap" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:var(--chart-capacity);stop-opacity:0.2"></stop>
+<stop offset="100%" style="stop-color:var(--chart-capacity);stop-opacity:0"></stop>
+</linearGradient>
+<linearGradient id="gradLoad" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:var(--chart-load);stop-opacity:0.2"></stop>
+<stop offset="100%" style="stop-color:var(--chart-load);stop-opacity:0"></stop>
+</linearGradient>
+</defs>
+</svg>
+</div>
+<div class="flex justify-between mt-2 px-1">
+<span class="text-[10px] text-slate-400">Mon</span>
+<span class="text-[10px] text-slate-400">Tue</span>
+<span class="text-[10px] text-slate-400">Wed</span>
+<span class="text-[10px] text-slate-400">Thu</span>
+<span class="text-[10px] text-slate-400">Fri</span>
+<span class="text-[10px] text-slate-400">Sat</span>
+<span class="text-[10px] text-slate-400">Sun</span>
+</div>
+</section>
+<section class="bg-[var(--bg-card)] rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col items-center">
+<h2 class="text-sm font-semibold text-[var(--text-primary)] w-full mb-4">Burnout Risk Projection</h2>
+<div class="relative w-48 h-48 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle cx="96" cy="96" fill="none" r="88" stroke="#F1F5F9" stroke-linecap="round" stroke-width="12"></circle>
+<circle class="drop-shadow-sm opacity-80" cx="96" cy="96" fill="none" r="88" stroke="var(--burnout-green)" stroke-dasharray="552" stroke-dashoffset="440" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute flex flex-col items-center text-center">
+<span class="text-4xl font-light text-[var(--text-primary)]">18<span class="text-lg">%</span></span>
+<span class="text-xs font-medium text-[#2D5A27] mt-1 bg-[#86C98E]/20 px-2 py-0.5 rounded-full">Sustainable</span>
+</div>
+</div>
+<p class="text-xs text-[var(--text-secondary)] text-center mt-4 max-w-[80%] leading-relaxed">
+                    Your pacing is optimal. Suggest maintaining current workload for the next 48 hours.
+                </p>
+</section>
+<section class="bg-[var(--bg-card)] rounded-2xl p-6 shadow-sm border border-slate-100">
+<h2 class="text-sm font-semibold text-[var(--text-primary)] mb-5">Habit Infrastructure</h2>
+<div class="grid grid-cols-3 gap-4">
+<div class="flex flex-col items-center gap-3">
+<div class="relative w-16 h-16 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle cx="32" cy="32" fill="none" r="28" stroke="#EFF6FF" stroke-width="4"></circle>
+<circle cx="32" cy="32" fill="none" r="28" stroke="var(--ring-water)" stroke-dasharray="175" stroke-dashoffset="40" stroke-linecap="round" stroke-width="4"></circle>
+</svg>
+<span class="material-symbols-outlined absolute text-blue-400 text-xl">water_drop</span>
+</div>
+<div class="text-center">
+<p class="text-xs font-medium text-slate-700">Hydration</p>
+<p class="text-[10px] text-slate-400">4 day streak</p>
+</div>
+</div>
+<div class="flex flex-col items-center gap-3">
+<div class="relative w-16 h-16 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle cx="32" cy="32" fill="none" r="28" stroke="#FFFBEB" stroke-width="4"></circle>
+<circle cx="32" cy="32" fill="none" r="28" stroke="var(--ring-meal)" stroke-dasharray="175" stroke-dashoffset="85" stroke-linecap="round" stroke-width="4"></circle>
+</svg>
+<span class="material-symbols-outlined absolute text-yellow-500 text-xl">restaurant</span>
+</div>
+<div class="text-center">
+<p class="text-xs font-medium text-slate-700">Meals</p>
+<p class="text-[10px] text-slate-400">On track</p>
+</div>
+</div>
+<div class="flex flex-col items-center gap-3">
+<div class="relative w-16 h-16 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle cx="32" cy="32" fill="none" r="28" stroke="#F0FDF4" stroke-width="4"></circle>
+<circle cx="32" cy="32" fill="none" r="28" stroke="var(--ring-move)" stroke-dasharray="175" stroke-dashoffset="20" stroke-linecap="round" stroke-width="4"></circle>
+</svg>
+<span class="material-symbols-outlined absolute text-green-500 text-xl">directions_walk</span>
+</div>
+<div class="text-center">
+<p class="text-xs font-medium text-slate-700">Movement</p>
+<p class="text-[10px] text-slate-400">6 day streak</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<nav class="h-[84px] bg-white border-t border-slate-100 flex justify-around items-start pt-4 px-2 pb-8 z-20">
+<button class="flex flex-col items-center justify-center w-16 group">
+<span class="material-symbols-outlined text-[24px] text-slate-400 group-hover:text-[var(--accent-primary)] transition">calendar_month</span>
+</button>
+<button class="flex flex-col items-center justify-center w-16 group">
+<span class="material-symbols-outlined text-[24px] text-slate-400 group-hover:text-[var(--accent-primary)] transition">check_circle</span>
+</button>
+<div class="w-16 -mt-8">
+<button class="w-14 h-14 bg-[var(--accent-primary)] rounded-full shadow-lg flex items-center justify-center text-white transform active:scale-95 transition">
+<span class="material-symbols-outlined text-[28px]">add</span>
+</button>
+</div>
+<button class="flex flex-col items-center justify-center w-16 group">
+<span class="material-symbols-outlined text-[24px] text-[var(--accent-primary)] font-semibold">monitoring</span>
+<span class="w-1 h-1 rounded-full bg-[var(--accent-primary)] mt-1"></span>
+</button>
+<button class="flex flex-col items-center justify-center w-16 group">
+<span class="material-symbols-outlined text-[24px] text-slate-400 group-hover:text-[var(--accent-primary)] transition">person</span>
+</button>
+</nav>
+<div class="absolute bottom-1 w-full flex justify-center z-30">
+<div class="w-32 h-1 bg-slate-800 rounded-full opacity-20"></div>
+</div>
+</div>
+</body></html>
+
+<!-- Stitch_Design_Instructions.md -->
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Daily Cognitive Check-In</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        :root {
+            --primary-text: #1E293B;
+            --secondary-text: #64748B;
+            --accent-green: #3A6351;--card-bg: #FFFFFF;
+            --card-border: #F1F5F9;
+        }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #FAFAFA;
+        }
+        .white-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.05);
+        }
+        input:checked + div {
+            background-color: white;
+            border-color: var(--accent-green);
+            box-shadow: 0 10px 25px -5px rgba(58, 99, 81, 0.15);
+            transform: translateY(-2px);
+        }
+        input:checked + div .icon-box {
+            background-color: var(--accent-green);
+            color: white;
+        }
+        input:checked + div .check-indicator {
+            opacity: 1;
+            transform: scale(1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#FAFAFA] min-h-screen flex flex-col items-center justify-center p-6 text-[var(--primary-text)] antialiased overflow-hidden relative">
+<main class="w-full max-w-md mx-auto flex flex-col items-center relative z-10 h-full justify-center">
+<div class="absolute top-0 w-full pt-8 flex justify-between items-center opacity-60">
+<span class="text-sm font-medium tracking-wide">DAILY CHECK-IN</span>
+<span class="text-sm font-medium tracking-wide">OCT 24</span>
+</div>
+<div class="text-center mb-12 animate-[fadeIn_0.8s_ease-out]">
+<h1 class="text-4xl md:text-5xl font-light leading-tight mb-4 text-slate-800">
+                How is your <br/>
+<span class="font-medium text-slate-900">mental energy</span> today?
+            </h1>
+<p class="text-[var(--secondary-text)] text-lg font-light">
+                This helps C-Cal optimize your schedule.
+            </p>
+</div>
+<div class="w-full space-y-3">
+<label class="block cursor-pointer group select-none">
+<input class="hidden peer" name="energy_level" type="radio" value="1"/>
+<div class="white-card rounded-2xl p-4 flex items-center transition-all duration-300 ease-out hover:shadow-md border border-slate-100">
+<div class="icon-box w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center transition-colors duration-300">
+<span class="material-symbols-outlined text-[24px]">battery_0_bar</span>
+</div>
+<div class="ml-4 flex-1">
+<div class="flex items-baseline justify-between">
+<h3 class="font-medium text-lg text-slate-800">Depleted</h3>
+<span class="text-xs font-bold text-slate-400">1</span>
+</div>
+<p class="text-sm text-slate-500 font-light">Need rest and recovery.</p>
+</div>
+<div class="check-indicator opacity-0 transform scale-75 transition-all duration-300 w-6 h-6 rounded-full bg-[var(--accent-green)] text-white flex items-center justify-center ml-2">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</div>
+</label>
+<label class="block cursor-pointer group select-none">
+<input class="hidden peer" name="energy_level" type="radio" value="2"/>
+<div class="white-card rounded-2xl p-4 flex items-center transition-all duration-300 ease-out hover:shadow-md border border-slate-100">
+<div class="icon-box w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center transition-colors duration-300">
+<span class="material-symbols-outlined text-[24px]">battery_3_bar</span>
+</div>
+<div class="ml-4 flex-1">
+<div class="flex items-baseline justify-between">
+<h3 class="font-medium text-lg text-slate-800">Low</h3>
+<span class="text-xs font-bold text-slate-400">2</span>
+</div>
+<p class="text-sm text-slate-500 font-light">Slow start, light focus.</p>
+</div>
+<div class="check-indicator opacity-0 transform scale-75 transition-all duration-300 w-6 h-6 rounded-full bg-[var(--accent-green)] text-white flex items-center justify-center ml-2">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</div>
+</label>
+<label class="block cursor-pointer group select-none">
+<input checked="" class="hidden peer" name="energy_level" type="radio" value="3"/>
+<div class="white-card rounded-2xl p-4 flex items-center transition-all duration-300 ease-out hover:shadow-md border border-slate-100">
+<div class="icon-box w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center transition-colors duration-300">
+<span class="material-symbols-outlined text-[24px]">battery_5_bar</span>
+</div>
+<div class="ml-4 flex-1">
+<div class="flex items-baseline justify-between">
+<h3 class="font-medium text-lg text-slate-800">Balanced</h3>
+<span class="text-xs font-bold text-slate-400">3</span>
+</div>
+<p class="text-sm text-slate-500 font-light">Ready for standard load.</p>
+</div>
+<div class="check-indicator opacity-0 transform scale-75 transition-all duration-300 w-6 h-6 rounded-full bg-[var(--accent-green)] text-white flex items-center justify-center ml-2">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</div>
+</label>
+<label class="block cursor-pointer group select-none">
+<input class="hidden peer" name="energy_level" type="radio" value="4"/>
+<div class="white-card rounded-2xl p-4 flex items-center transition-all duration-300 ease-out hover:shadow-md border border-slate-100">
+<div class="icon-box w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center transition-colors duration-300">
+<span class="material-symbols-outlined text-[24px]">battery_6_bar</span>
+</div>
+<div class="ml-4 flex-1">
+<div class="flex items-baseline justify-between">
+<h3 class="font-medium text-lg text-slate-800">High</h3>
+<span class="text-xs font-bold text-slate-400">4</span>
+</div>
+<p class="text-sm text-slate-500 font-light">Sharp focus available.</p>
+</div>
+<div class="check-indicator opacity-0 transform scale-75 transition-all duration-300 w-6 h-6 rounded-full bg-[var(--accent-green)] text-white flex items-center justify-center ml-2">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</div>
+</label>
+<label class="block cursor-pointer group select-none">
+<input class="hidden peer" name="energy_level" type="radio" value="5"/>
+<div class="white-card rounded-2xl p-4 flex items-center transition-all duration-300 ease-out hover:shadow-md border border-slate-100">
+<div class="icon-box w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center transition-colors duration-300">
+<span class="material-symbols-outlined text-[24px]">bolt</span>
+</div>
+<div class="ml-4 flex-1">
+<div class="flex items-baseline justify-between">
+<h3 class="font-medium text-lg text-slate-800">Peak Mode</h3>
+<span class="text-xs font-bold text-slate-400">5</span>
+</div>
+<p class="text-sm text-slate-500 font-light">Ready for deep work.</p>
+</div>
+<div class="check-indicator opacity-0 transform scale-75 transition-all duration-300 w-6 h-6 rounded-full bg-[var(--accent-green)] text-white flex items-center justify-center ml-2">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</div>
+</label>
+</div>
+<div class="w-full mt-10">
+<button class="w-full bg-[var(--primary-text)] text-white rounded-full py-4 px-6 text-lg font-medium shadow-lg shadow-slate-200 hover:shadow-xl hover:bg-slate-800 transition-all active:scale-95 flex items-center justify-center group">
+                Continue to Dashboard
+                <span class="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+<div class="mt-6 text-center">
+<a class="text-sm text-slate-400 hover:text-slate-600 transition-colors" href="#">Skip check-in</a>
+</div>
+</main>
+</body></html>
+
+<!-- User Settings and Profile -->
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>C-Cal Settings</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2c5926",
+                        "background-light": "#f6f7f6",
+                        "background-dark": "#161d15",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>.toggle-checkbox:checked {
+            right: 0;
+            border-color: #2c5926;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #2c5926;
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<div class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center justify-between px-4 py-4 max-w-lg mx-auto w-full">
+<button class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors text-slate-900 dark:text-slate-100">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold text-slate-900 dark:text-white">Settings</h1>
+<button class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors text-primary font-bold text-sm">
+            Save
+        </button>
+</div>
+</div>
+<main class="flex-1 w-full max-w-lg mx-auto pb-24 px-4 pt-4">
+<div class="bg-white dark:bg-slate-900 rounded-xl p-6 mb-8 shadow-sm ring-1 ring-slate-100 dark:ring-slate-800 flex flex-col items-center">
+<div class="relative mb-4">
+<div class="w-24 h-24 rounded-full overflow-hidden ring-4 ring-primary/20">
+<img alt="Portrait of a professional man looking confident" class="w-full h-full object-cover" data-alt="Portrait of a professional man looking confident" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgr99J5Htzv1pVJJ-XZX7zHr3ApzqaOXZ3av8JpCMTAzxpKiySvqnqI_yo4EMFyEbfp1N79u9QySOGnKVNoVyvHdrcUmCVp7pFu2ycbgVRUJzD8nyl8hbrm4sT7TE2MMZ4hc2zW68vNKcRcoao6FmMZrLfQH9qYDTeNW_fNaz4Kf5_m20B7ey-RD3uTDKAda7g0qO3X5wWMjMwlwM_gr-45lG6vDOqFwZPiRmFfZYCj-pJ4eTi-Mjiybdwxezw4Wm7UFN4ixJpfUQ"/>
+</div>
+<div class="absolute bottom-0 right-0 bg-primary text-white rounded-full p-1.5 border-2 border-white dark:border-slate-900 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm font-bold">star</span>
+</div>
+</div>
+<h2 class="text-xl font-bold text-slate-900 dark:text-white mb-1">Alex Mercer</h2>
+<div class="inline-flex items-center px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wide">
+            Elite Plan Member
+        </div>
+</div>
+<div class="mb-8">
+<h3 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3 px-2">Cognitive Profile</h3>
+<div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm ring-1 ring-slate-100 dark:ring-slate-800 overflow-hidden divide-y divide-slate-100 dark:divide-slate-800">
+<button class="w-full flex items-center justify-between p-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group text-left">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-orange-100 text-orange-600 dark:bg-orange-900/30 dark:text-orange-400 flex items-center justify-center">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<div>
+<p class="font-semibold text-slate-900 dark:text-white">Peak Energy Hours</p>
+<p class="text-sm text-primary font-medium">08:00 AM - 11:00 AM</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400">chevron_right</span>
+</button>
+<div class="p-4">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400 flex items-center justify-center">
+<span class="material-symbols-outlined">timer</span>
+</div>
+<span class="font-semibold text-slate-900 dark:text-white">Focus Duration</span>
+</div>
+<span class="text-sm font-bold text-slate-900 dark:text-white bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded">45m</span>
+</div>
+<div class="pl-14 pr-2">
+<input class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-primary" max="90" min="15" type="range" value="45"/>
+<div class="flex justify-between mt-1 text-xs text-slate-400">
+<span>15m</span>
+<span>90m</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between p-4">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-purple-100 text-purple-600 dark:bg-purple-900/30 dark:text-purple-400 flex items-center justify-center">
+<span class="material-symbols-outlined">shield_lock</span>
+</div>
+<div class="flex flex-col">
+<span class="font-semibold text-slate-900 dark:text-white">Deep Work Protect</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">Block notifications during focus</span>
+</div>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-slate-300 dark:border-slate-600 appearance-none cursor-pointer transition-all duration-300 left-0 checked:left-6 checked:bg-white checked:border-primary" id="deep-work-toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-300 dark:bg-slate-700 cursor-pointer transition-colors duration-300" for="deep-work-toggle"></label>
+</div>
+</div>
+</div>
+</div>
+<div class="mb-8">
+<h3 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3 px-2">Integrations</h3>
+<div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm ring-1 ring-slate-100 dark:ring-slate-800 overflow-hidden divide-y divide-slate-100 dark:divide-slate-800">
+<button class="w-full flex items-center justify-between p-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-white border border-slate-200 dark:border-slate-700 dark:bg-slate-800 flex items-center justify-center p-2">
+<img alt="Google Calendar Logo" class="w-6 h-6" data-alt="Google Calendar Logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsswqIrsyR97KhnwtjwmNYw_Ro8cLITcj9_8vBD4SBcdOJTkZdYbTTShaYqNvS6K9nQ4uZLP2fV0RrYI5M_LMSOcePBkspIhv4SRRdPDve3kJ9WCGQMMp_vzj3rCXtptlSD67KEylp3cs7zI_NhZ8TkQzNwkOLWI9ayy-A8qzmSXG9LKAj9PeeC75qJvhUQpiYOj9sMMgM8MY6rqqWB9G4zpzYqYIA_LbKVBXLJOS3NTht7rWXzMEpZ3PGG50U9iW5dBMyg07Vpfs"/>
+</div>
+<span class="font-semibold text-slate-900 dark:text-white">Google Calendar</span>
+</div>
+<div class="flex items-center gap-2 text-primary font-medium text-sm">
+<span>Connected</span>
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</div>
+</button>
+<button class="w-full flex items-center justify-between p-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-white border border-slate-200 dark:border-slate-700 dark:bg-slate-800 flex items-center justify-center p-2">
+<span class="material-symbols-outlined text-red-500">calendar_month</span>
+</div>
+<span class="font-semibold text-slate-900 dark:text-white">Apple Calendar</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-slate-300 dark:border-slate-600 appearance-none cursor-pointer transition-all duration-300 left-0 checked:left-6 checked:bg-white checked:border-primary" id="apple-calendar-toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-300 dark:bg-slate-700 cursor-pointer transition-colors duration-300" for="apple-calendar-toggle"></label>
+</div>
+</button>
+<div class="flex items-center justify-between p-4">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-white border border-slate-200 dark:border-slate-700 dark:bg-slate-800 flex items-center justify-center p-2">
+<img alt="Slack Logo" class="w-6 h-6" data-alt="Slack Logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCIbql253-dp9Fw65UhgfJ3nI_PnlCIo89k6joTfsJWtFiqe2lqHB9sTvRmLbB9FInjnxV1ljobSfi6kkmlp3WcRvCMWe1IX-G_HWIOvtXQjJGUNYO7E6g-Ks7SWhxSbVpr-9UaT_g56XZ-434aQh3035eDVgw8grbGuRCq0kh_vEYO4j7W73BbNaLZ9cbemEfWCoofYULkIYxBNfQFnEowUba8TgbORyks2Ev8b7wy5sLEQ9ien9Nw0UDM8lYVGgPT5u6GQ5kGMg"/>
+</div>
+<span class="font-semibold text-slate-900 dark:text-white">Slack Status Sync</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-slate-300 dark:border-slate-600 appearance-none cursor-pointer transition-all duration-300 left-0 checked:left-6 checked:bg-white checked:border-primary" id="slack-toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-300 dark:bg-slate-700 cursor-pointer transition-colors duration-300" for="slack-toggle"></label>
+</div>
+</div>
+<div class="flex items-center justify-between p-4">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-white border border-slate-200 dark:border-slate-700 dark:bg-slate-800 flex items-center justify-center p-2">
+<span class="material-symbols-outlined text-pink-500">health_and_safety</span>
+</div>
+<div class="flex flex-col">
+<span class="font-semibold text-slate-900 dark:text-white">Apple Health</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">Sync Sleep Data</span>
+</div>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-slate-300 dark:border-slate-600 appearance-none cursor-pointer transition-all duration-300 left-0 checked:left-6 checked:bg-white checked:border-primary" id="health-toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-300 dark:bg-slate-700 cursor-pointer transition-colors duration-300" for="health-toggle"></label>
+</div>
+</div>
+</div>
+</div>
+<div class="mb-10">
+<h3 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3 px-2">Wellness Alerts</h3>
+<div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm ring-1 ring-slate-100 dark:ring-slate-800 overflow-hidden divide-y divide-slate-100 dark:divide-slate-800">
+<button class="w-full flex items-center justify-between p-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400 flex items-center justify-center">
+<span class="material-symbols-outlined">warning</span>
+</div>
+<span class="font-semibold text-slate-900 dark:text-white">Burnout Warnings</span>
+</div>
+<div class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
+<span class="text-sm font-medium">Strict</span>
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</button>
+<div class="flex items-center justify-between p-4">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-cyan-100 text-cyan-600 dark:bg-cyan-900/30 dark:text-cyan-400 flex items-center justify-center">
+<span class="material-symbols-outlined">water_drop</span>
+</div>
+<span class="font-semibold text-slate-900 dark:text-white">Hydration Reminders</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-slate-300 dark:border-slate-600 appearance-none cursor-pointer transition-all duration-300 left-0 checked:left-6 checked:bg-white checked:border-primary" id="hydration-toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-300 dark:bg-slate-700 cursor-pointer transition-colors duration-300" for="hydration-toggle"></label>
+</div>
+</div>
+<button class="w-full flex items-center justify-between p-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-teal-100 text-teal-600 dark:bg-teal-900/30 dark:text-teal-400 flex items-center justify-center">
+<span class="material-symbols-outlined">visibility_off</span>
+</div>
+<span class="font-semibold text-slate-900 dark:text-white">Screen Break</span>
+</div>
+<div class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
+<span class="text-sm font-medium">Every 60 mins</span>
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</button>
+</div>
+</div>
+<div class="flex flex-col items-center justify-center mb-8 gap-4">
+<p class="text-xs text-slate-400 dark:text-slate-600 font-medium">App Version 2.4.1 (Build 890)</p>
+<button class="text-red-500 hover:text-red-700 dark:hover:text-red-400 font-semibold text-sm transition-colors">
+            Log Out
+        </button>
+</div>
+</main>
+<div class="fixed bottom-0 left-0 right-0 z-50 bg-background-light dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 pb-safe">
+<div class="flex justify-around items-center px-2 py-3 max-w-lg mx-auto w-full">
+<a class="flex flex-col items-center justify-center gap-1 w-16 group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">check_circle</span>
+<span class="text-[10px] font-medium text-slate-400 group-hover:text-primary transition-colors">Today</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 w-16 group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">calendar_month</span>
+<span class="text-[10px] font-medium text-slate-400 group-hover:text-primary transition-colors">Calendar</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 w-16 group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">psychology</span>
+<span class="text-[10px] font-medium text-slate-400 group-hover:text-primary transition-colors">Focus</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 w-16 group" href="#">
+<span class="material-symbols-outlined text-primary fill-current">settings</span>
+<span class="text-[10px] font-medium text-primary">Settings</span>
+</a>
+</div>
+<div class="h-6 w-full bg-background-light dark:bg-background-dark"></div>
+</div>
+
+</body></html>
+
+<!-- Task Entry - Focus Sprint Feature -->
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Intelligent Task Entry - C-Cal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        :root {
+            --bg-base: #F5F5F7;
+            --primary-accent: #1D3557; 
+            --primary-accent-hover: #162a45;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --cognitive-low: #E0F2F1;
+            --cognitive-med: #FFF9C4;
+            --cognitive-high: #FFE0B2;
+            --cognitive-crit: #FFCDD2;
+        }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-base);background-image: 
+                radial-gradient(at 10% 10%, rgba(224, 122, 95, 0.08) 0px, transparent 50%),
+                radial-gradient(at 90% 90%, rgba(29, 53, 87, 0.08) 0px, transparent 50%);
+        }
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+        }
+        .ios-toggle-checkbox:checked {
+            right: 0;
+            border-color: var(--primary-accent);
+        }
+        .ios-toggle-checkbox:checked + .ios-toggle-label {
+            background-color: var(--primary-accent);
+        }
+        .ios-toggle-checkbox:checked + .ios-toggle-label:before {
+            transform: translateX(100%);
+        }::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    #focusSprintType:checked ~ #focusSprintInfo {
+        display: block !important;
+    }
+    /* Note: In a real app, logic would toggle visibility. For this static edit, the suggestion is added to the layout. */
+    .pastel-green-accent {
+        background-color: #f0fdf4;
+        border-color: #dcfce7;
+    }
+</style></head>
+<body class="h-screen w-full flex items-center justify-center p-4 relative overflow-hidden">
+<div class="absolute inset-0 z-0 opacity-20 pointer-events-none flex flex-col p-4 gap-4">
+<div class="h-16 bg-white rounded-xl w-full"></div>
+<div class="flex-1 flex gap-4">
+<div class="w-1/4 bg-white rounded-xl h-full"></div>
+<div class="w-3/4 bg-white rounded-xl h-full flex flex-col gap-2 p-2">
+<div class="h-24 bg-slate-200 rounded-lg w-full"></div>
+<div class="h-24 bg-slate-200 rounded-lg w-full mt-12"></div>
+</div>
+</div>
+</div>
+<main class="relative z-10 w-full max-w-[400px] glass-panel rounded-3xl p-6 sm:p-8 animate-fade-in-up max-h-[90vh] overflow-y-auto">
+<header class="flex justify-between items-center mb-6">
+<h2 class="text-xl font-semibold text-[var(--text-dark)] tracking-tight">New Entry</h2>
+<button class="text-[var(--text-muted)] hover:text-[var(--text-dark)] transition-colors p-1 rounded-full hover:bg-black/5">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</header>
+<form class="space-y-6" onsubmit="event.preventDefault();">
+<div class="group">
+<label class="sr-only" for="taskTitle">Task Title</label>
+<input class="w-full bg-transparent text-2xl font-medium text-[var(--text-dark)] placeholder:text-slate-300 border-0 border-b-2 border-slate-200 focus:border-[var(--primary-accent)] focus:ring-0 px-0 py-2 transition-colors duration-300 ease-out" id="taskTitle" placeholder="What needs to be done?" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider mb-3">Type</label>
+<div class="flex flex-wrap gap-2">
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" name="taskType" type="radio"/>
+<span class="px-4 py-2 rounded-full text-sm font-medium bg-white text-slate-500 border border-slate-200 shadow-sm peer-checked:bg-[var(--primary-accent)] peer-checked:text-white peer-checked:border-[var(--primary-accent)] transition-all hover:bg-slate-50 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> To-Do
+                        </span>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="taskType" type="radio"/>
+<span class="px-4 py-2 rounded-full text-sm font-medium bg-white text-slate-500 border border-slate-200 shadow-sm peer-checked:bg-[var(--primary-accent)] peer-checked:text-white peer-checked:border-[var(--primary-accent)] transition-all hover:bg-slate-50 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">event</span> Event
+                        </span>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="taskType" type="radio"/>
+<span class="px-4 py-2 rounded-full text-sm font-medium bg-white text-slate-500 border border-slate-200 shadow-sm peer-checked:bg-[var(--primary-accent)] peer-checked:text-white peer-checked:border-[var(--primary-accent)] transition-all hover:bg-slate-50 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">notifications</span> Reminder
+                        </span>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="taskType" type="radio"/>
+<span class="px-4 py-2 rounded-full text-sm font-medium bg-white text-slate-500 border border-slate-200 shadow-sm peer-checked:bg-[var(--primary-accent)] peer-checked:text-white peer-checked:border-[var(--primary-accent)] transition-all hover:bg-slate-50 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">flag</span> Deadline
+                        </span>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="taskType" type="radio"/>
+<span class="px-4 py-2 rounded-full text-sm font-medium bg-white text-slate-500 border border-slate-200 shadow-sm peer-checked:bg-[var(--primary-accent)] peer-checked:text-white peer-checked:border-[var(--primary-accent)] transition-all hover:bg-slate-50 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">ecg_heart</span> Health
+                        </span>
+</label><label class="cursor-pointer">
+<input class="peer sr-only" id="focusSprintType" name="taskType" type="radio"/>
+<span class="px-4 py-2 rounded-full text-sm font-medium bg-white text-slate-500 border border-slate-200 shadow-sm peer-checked:bg-[var(--primary-accent)] peer-checked:text-white peer-checked:border-[var(--primary-accent)] transition-all hover:bg-slate-50 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">bolt</span> Focus Sprint
+                        </span>
+</label>
+<button class="px-3 py-2 rounded-full text-sm font-medium bg-slate-100 text-slate-500 border border-dashed border-slate-300 shadow-sm hover:bg-slate-200 hover:text-slate-600 transition-all flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span> Add
+</button>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between mb-2">
+<label class="block text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">Timing &amp; Duration</label>
+</div>
+<div class="bg-white/60 rounded-xl border border-slate-200 p-3 shadow-sm">
+<div class="flex items-center gap-2 mb-3 pb-3 border-b border-slate-100">
+<span class="material-symbols-outlined text-slate-400 text-[20px]">calendar_today</span>
+<input class="flex-1 bg-transparent border-none p-0 text-sm font-medium text-[var(--text-dark)] focus:ring-0" type="text" value="Today, 2:00 PM"/>
+<span class="material-symbols-outlined text-slate-400 text-[16px]">chevron_right</span>
+</div>
+<div class="flex items-end gap-2">
+<div class="flex-1">
+<label class="text-[10px] text-slate-400 font-medium mb-1 block pl-1">HOURS</label>
+<div class="relative">
+<input class="w-full bg-white rounded-lg border-slate-200 focus:border-[var(--primary-accent)] focus:ring-[var(--primary-accent)] text-center py-2 text-lg font-semibold text-[var(--text-dark)] shadow-sm" max="23" min="0" placeholder="00" type="number"/>
+</div>
+</div>
+<span class="text-slate-300 pb-3 font-medium">:</span>
+<div class="flex-1">
+<label class="text-[10px] text-slate-400 font-medium mb-1 block pl-1">MINS</label>
+<div class="relative">
+<input class="w-full bg-white rounded-lg border-slate-200 focus:border-[var(--primary-accent)] focus:ring-[var(--primary-accent)] text-center py-2 text-lg font-semibold text-[var(--text-dark)] shadow-sm" max="59" min="0" placeholder="45" type="number"/>
+</div>
+</div>
+<span class="text-slate-300 pb-3 font-medium">:</span>
+<div class="flex-1">
+<label class="text-[10px] text-slate-400 font-medium mb-1 block pl-1">SECS</label>
+<div class="relative">
+<input class="w-full bg-white rounded-lg border-slate-200 focus:border-[var(--primary-accent)] focus:ring-[var(--primary-accent)] text-center py-2 text-lg font-semibold text-[var(--text-dark)] shadow-sm" max="59" min="0" placeholder="00" type="number"/>
+</div>
+</div>
+</div><div class="mt-3 space-y-2" id="focusSprintInfo">
+<p class="text-[10px] text-amber-600 font-medium hidden flex items-center gap-1" id="durationWarning">
+<span class="material-symbols-outlined text-[14px]">warning</span> Focus sprints are most effective when under 90 mins.
+    </p>
+<div class="bg-[#F0FDF4] border border-[#DCFCE7] rounded-lg p-2.5 flex items-start gap-2.5">
+<span class="text-sm text-[#D4AF37]">✨</span>
+<p class="text-[11px] text-[#2F4F4F] leading-relaxed">
+<span class="font-semibold text-[#15803d]">AI Suggestion:</span> 10-minute break recommended after this sprint (Stretch, Snack, or Hydrate).
+        </p>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between mb-2">
+<label class="block text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">Recurrence</label>
+<div class="relative inline-block w-8 h-5 align-middle select-none transition duration-200 ease-in">
+<input class="ios-toggle-checkbox absolute block w-4 h-4 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 top-0.5 left-0.5 transition-all duration-300" id="repeatToggle" name="repeatToggle" type="checkbox"/>
+<label class="ios-toggle-label block overflow-hidden h-5 rounded-full bg-slate-200 cursor-pointer transition-colors duration-300" for="repeatToggle"></label>
+</div>
+</div>
+<div class="bg-white/60 rounded-xl border border-slate-200 p-4 shadow-sm space-y-4">
+<div class="flex items-center gap-3">
+<span class="text-sm text-slate-600 font-medium whitespace-nowrap">Repeat every</span>
+<input class="w-16 bg-white rounded-lg border-slate-200 py-1.5 px-2 text-center text-sm font-semibold focus:ring-[var(--primary-accent)] focus:border-[var(--primary-accent)]" type="number" value="1"/>
+<select class="flex-1 bg-white rounded-lg border-slate-200 py-1.5 px-3 text-sm text-[var(--text-dark)] focus:ring-[var(--primary-accent)] focus:border-[var(--primary-accent)]">
+<option>Week(s)</option>
+<option>Day(s)</option>
+<option>Month(s)</option>
+<option>Hour(s)</option>
+<option>Minute(s)</option>
+</select>
+</div>
+<div class="flex justify-between gap-1">
+<button class="w-8 h-8 rounded-full bg-slate-100 text-[10px] font-bold text-slate-400 hover:bg-[var(--primary-accent)] hover:text-white transition-colors" type="button">S</button>
+<button class="w-8 h-8 rounded-full bg-[var(--primary-accent)] text-[10px] font-bold text-white shadow-sm transition-colors" type="button">M</button>
+<button class="w-8 h-8 rounded-full bg-slate-100 text-[10px] font-bold text-slate-400 hover:bg-[var(--primary-accent)] hover:text-white transition-colors" type="button">T</button>
+<button class="w-8 h-8 rounded-full bg-[var(--primary-accent)] text-[10px] font-bold text-white shadow-sm transition-colors" type="button">W</button>
+<button class="w-8 h-8 rounded-full bg-slate-100 text-[10px] font-bold text-slate-400 hover:bg-[var(--primary-accent)] hover:text-white transition-colors" type="button">T</button>
+<button class="w-8 h-8 rounded-full bg-[var(--primary-accent)] text-[10px] font-bold text-white shadow-sm transition-colors" type="button">F</button>
+<button class="w-8 h-8 rounded-full bg-slate-100 text-[10px] font-bold text-slate-400 hover:bg-[var(--primary-accent)] hover:text-white transition-colors" type="button">S</button>
+</div>
+<div class="pt-3 border-t border-slate-100">
+<div class="flex items-center gap-3">
+<span class="text-sm text-slate-600 font-medium whitespace-nowrap w-20">End</span>
+<select class="w-full bg-white rounded-lg border-slate-200 py-1.5 px-3 text-sm text-[var(--text-dark)] focus:ring-[var(--primary-accent)] focus:border-[var(--primary-accent)]">
+<option>Never</option>
+<option>After 5 times</option>
+<option>On specific date</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+<div>
+<label class="block text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider mb-3">Cognitive Load</label>
+<div class="w-full bg-white/50 rounded-2xl p-1.5 flex justify-between items-center shadow-inner border border-slate-200/60">
+<button class="flex-1 flex flex-col items-center py-2 rounded-xl bg-white shadow-sm border border-slate-100 transition-transform active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px] bg-gradient-to-br from-indigo-400 to-purple-500 bg-clip-text text-transparent">colors_spark</span>
+<span class="text-[10px] font-medium text-slate-600 mt-1">Auto</span>
+</button>
+<div class="w-px h-8 bg-slate-200 mx-1"></div>
+<div class="flex-1 flex justify-between px-2 gap-1">
+<button class="w-8 h-8 rounded-full bg-emerald-100 hover:bg-emerald-200 text-emerald-700 flex items-center justify-center transition-colors" title="Low" type="button">
+<span class="text-xs font-bold">L</span>
+</button>
+<button class="w-8 h-8 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-700 flex items-center justify-center transition-colors" title="Medium" type="button">
+<span class="text-xs font-bold">M</span>
+</button>
+<button class="w-8 h-8 rounded-full bg-orange-100 hover:bg-orange-200 text-orange-700 flex items-center justify-center transition-colors" title="High" type="button">
+<span class="text-xs font-bold">H</span>
+</button>
+<button class="w-8 h-8 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-700 flex items-center justify-center transition-colors" title="Critical" type="button">
+<span class="text-xs font-bold">C</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2">
+<div class="flex flex-col">
+<span class="text-sm font-medium text-[var(--text-dark)] flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-slate-400">lock</span>
+                        Do Not Rearrange
+                    </span>
+<span class="text-xs text-[var(--text-muted)] pl-7">Lock strictly in schedule</span>
+</div>
+<div class="relative inline-block w-12 h-7 align-middle select-none transition duration-200 ease-in">
+<input class="ios-toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 top-0.5 left-0.5 transition-all duration-300" id="toggle" name="toggle" type="checkbox"/>
+<label class="ios-toggle-label block overflow-hidden h-7 rounded-full bg-slate-200 cursor-pointer transition-colors duration-300" for="toggle"></label>
+</div>
+</div>
+<div class="flex gap-4 pt-6 mt-4 border-t border-slate-200/50">
+<button class="flex-1 py-3.5 px-4 rounded-xl text-sm font-medium text-[var(--text-muted)] hover:bg-slate-100 transition-colors" type="button">
+                    Cancel
+                </button>
+<button class="flex-1 py-3.5 px-4 rounded-xl text-sm font-semibold text-white bg-[var(--primary-accent)] hover:bg-[var(--primary-accent-hover)] shadow-lg shadow-blue-900/10 transition-all transform active:scale-[0.98] flex justify-center items-center gap-2" type="submit">
+                    Create Task
+                </button>
+</div>
+</form>
+</main>
+<div class="fixed bottom-0 left-0 right-0 p-4 text-center pointer-events-none">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/40 backdrop-blur-md border border-white/40 shadow-sm mb-safe">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+<span class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold">C-Cal Intelligence Active</span>
+</div>
+</div>
+</body></html>
+
+<!-- Timer Modes Selection -->
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Deep Focus Timer Session</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "primary": "#CDE8CC", "gold": "#D4AF37", "gold-brushed": "#C5A059", "background-light": "#FCFCFA", "on-background": "#1A1A1A", "surface-light": "#FFFFFF", }, fontFamily: { "sans": ["Inter", "sans-serif"] }, borderRadius: { "DEFAULT": "1rem", "lg": "1.5rem", "xl": "2rem", "full": "9999px" }, boxShadow: { 'soft': '0 10px 30px -5px rgba(0, 0, 0, 0.04)', 'gold-glow': '0 0 20px -5px rgba(212, 175, 55, 0.3)', } }, }, }</script><style>.progress-ring__circle { transition: stroke-dashoffset 0.35s; transform: rotate(-90deg); transform-origin: 50% 50%; } body { min-height: 100dvh; background-color: #FCFCFA; }</style></head>
+<body class="bg-background-light font-sans antialiased min-h-screen flex flex-col items-center justify-between overflow-hidden relative">
+<!-- Top Navigation Bar -->
+<header class="w-full max-w-md px-6 pt-12 pb-4 flex items-center justify-between z-10"><button class="p-2 text-slate-400 hover:text-slate-600 transition-colors"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><div class="flex flex-col items-center"><span class="text-[10px] uppercase tracking-[0.2em] font-medium text-gold-brushed mb-0.5">Session</span><span class="text-xs font-semibold text-slate-800">1 / 4</span></div><button class="p-2 text-slate-400 hover:text-slate-600 transition-colors"><span class="material-symbols-outlined text-[24px]">more_horiz</span></button></header>
+<!-- Main Content: Timer & Task -->
+<main class="flex-1 w-full max-w-md flex flex-col items-center justify-center px-6 relative z-10 -mt-10">
+<!-- Timer Ring Component -->
+<div class="flex items-center gap-2 mb-12 p-1 bg-slate-100/50 rounded-full border border-slate-200/40"><button class="px-4 py-2 text-[11px] font-semibold uppercase tracking-wider rounded-full transition-all text-slate-400 hover:text-slate-600">Focus Sprint</button><button class="px-4 py-2 text-[11px] font-semibold uppercase tracking-wider rounded-full transition-all bg-white text-slate-900 shadow-sm border border-slate-200/50">Pomodoro</button><button class="px-4 py-2 text-[11px] font-semibold uppercase tracking-wider rounded-full transition-all text-slate-400 hover:text-slate-600">10s Reset</button></div><div class="relative flex items-center justify-center w-[280px] h-[280px] sm:w-[320px] sm:h-[320px] mb-12 rounded-full bg-white shadow-soft border border-slate-50">
+<!-- Background Ring -->
+<svg class="absolute w-full h-full p-2" viewbox="0 0 100 100">
+<circle class="text-slate-100 dark:text-slate-800 stroke-current" cx="50" cy="50" fill="transparent" r="46" stroke-width="3"></circle>
+<!-- Progress Ring -->
+<circle class="text-primary stroke-current progress-ring__circle" cx="50" cy="50" fill="transparent" r="46" stroke-dasharray="289.02652413026095" stroke-dashoffset="72.25663103256524" stroke-linecap="round" stroke-width="3"></circle>
+</svg>
+<!-- Center Time Display -->
+<div class="flex flex-col items-center justify-center text-center z-10"><h1 class="text-[72px] sm:text-[84px] font-extralight tracking-tight text-slate-900 leading-none tabular-nums">25:00</h1><p class="text-[10px] font-semibold text-slate-400 mt-4 uppercase tracking-[0.3em]">Minutes Remaining</p></div>
+</div>
+<!-- Current Task Info -->
+<div class="flex flex-col items-center text-center space-y-3 max-w-[80%]"><div class="flex items-center gap-2 text-gold-brushed"><span class="material-symbols-outlined text-[16px]">auto_awesome</span><span class="text-[10px] font-bold uppercase tracking-[0.2em]">Strategic Priority</span></div><h2 class="text-2xl font-light text-slate-900 tracking-tight">Strategic Planning Review</h2><p class="text-xs text-slate-400 tracking-wide font-light italic">The power of deep focused work</p></div>
+</main>
+<!-- Controls Footer -->
+<footer class="w-full max-w-md px-6 pb-12 z-10">
+<div class="bg-white/80 backdrop-blur-md rounded-full shadow-soft p-3 flex items-center justify-between border border-white"><button class="flex flex-col items-center justify-center w-20 group"><div class="w-12 h-12 flex items-center justify-center rounded-full bg-slate-50 text-slate-400 group-hover:bg-red-50 group-hover:text-red-400 transition-all border border-slate-100"><span class="material-symbols-outlined text-[20px]">stop</span></div><span class="text-[10px] font-medium mt-2 text-slate-400 uppercase tracking-tighter">End</span></button><button class="relative flex items-center justify-center w-20 h-20 rounded-full bg-primary text-slate-700 shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all transform border-4 border-white"><span class="material-symbols-outlined text-[32px]">play_arrow</span></button><button class="flex flex-col items-center justify-center w-20 group"><div class="w-12 h-12 flex items-center justify-center rounded-full bg-slate-50 text-slate-400 group-hover:bg-primary group-hover:text-slate-700 transition-all border border-slate-100"><span class="material-symbols-outlined text-[20px]">skip_next</span></div><span class="text-[10px] font-medium mt-2 text-slate-400 uppercase tracking-tighter">Skip</span></button></div>
+</footer>
+<!-- Background decorative elements for atmosphere -->
+</body></html>
+
+<!-- Onboarding Welcome - Gold Infinity -->
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>C-Cal Welcome Screen</title>
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Serif for titles, Sans for body -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'forest-green': '#2D5A27',
+            'brushed-gold': '#C5A059',
+            'soft-ivory': '#FDFCFB',
+            'muted-charcoal': '#333333',
+          },
+          fontFamily: {
+            serif: ['"Bodoni Moda"', 'serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-textures">/* Subtle linen texture overlay */
+.linen-texture {
+    background-color: #FDFCFB;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuCekZWAgaEYYIHptjpzgvDCUJuOW-XXUYMKt8BZhzJokfZKwZV0e5HAacbVKdAiyXK9qswflQeazLE1Fk_3lbGvfQalhbYu80MXgxmIIO9bC1u8Hcuo4xPjrwFdah_fdUgBt0xq7ER2j1tEcG3yRYyaZd1ferwH3PnGlKgqOjwnkfnJn9JRsoonqyNgRguseV1za_NM_QZvQgaJQmJgUD3JYZ2No6XXrzHx18JR2-dHJQD2Zv7RXP98gjQhrPbHNMZYMYuvidtwAEc)
+    }
+/* Custom shadow for the pedestal art to feel premium */
+.art-shadow {
+    filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.15))
+    }
+/* Animation for the floating gold sphere */
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+        } 50% {
+        transform: translateY(-15px);
+        } 100% {
+        transform: translateY(0px);
+        }
+    }
+.animate-float {
+    animation: float 6s ease-in-out infinite
+    }</style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-muted-charcoal antialiased overflow-hidden bg-white">
+<!-- BEGIN: Header Section -->
+<header class="pt-20 pb-8 text-center" data-purpose="top-navigation">
+<h1 class="font-serif text-3xl tracking-[0.3em] uppercase text-forest-green">
+      C-Cal
+    </h1>
+</header>
+<!-- END: Header Section -->
+<!-- BEGIN: Hero Art Section -->
+<main class="flex-grow flex flex-col items-center justify-center px-8" data-purpose="hero-artwork"><div class="relative w-full max-w-sm flex items-center justify-center animate-float art-shadow"><img alt="Polished gold infinity symbol" class="w-64 h-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEixXHqyvUTZ9tXNh6VxZ7DJrrvEktqYGiEa86i0lSxqt4I_GghhJlTfZi_gPjPzvtmwj85JkG4l232gRJ0CKtySDrPF_hGrGRBGRi8HjAGJUKUvWUMPp8aTwbmSRodJAT_VHZhfGiz475qdorqAuT-Oq03NtFPpV_qSPerUl2l62q3mjOwjvSe-4pPvNOdnLldth3KppUsHtGv3EDC2m518oR6HZ3jPDGHLQ5iq3mp8PEW3UhHCrUsAQFBrg35xHBl-zTgZQpd1c"/></div></main>
+<!-- END: Hero Art Section -->
+<!-- BEGIN: Content and Action Section -->
+<footer class="px-10 pb-20 text-center" data-purpose="onboarding-controls">
+<!-- Messaging -->
+<div class="mb-12">
+<h2 class="font-serif text-4xl mb-6 leading-tight tracking-tight">
+        Welcome to C-Cal
+      </h2>
+<p class="font-sans text-base font-light leading-relaxed opacity-60 px-8">
+        The first cognitive scheduler designed for refined focus and natural flow.
+      </p>
+</div>
+<!-- Progress Dots -->
+<div class="flex justify-center gap-2 mb-10" data-purpose="progress-indicator">
+<span class="h-1.5 w-6 rounded-full bg-forest-green"></span>
+<span class="h-1.5 w-1.5 rounded-full bg-gray-300"></span>
+<span class="h-1.5 w-1.5 rounded-full bg-gray-300"></span>
+</div>
+<!-- Primary Action -->
+<div class="flex flex-col items-center">
+<button class="w-full max-w-xs bg-forest-green text-soft-ivory font-sans py-4 px-8 rounded-full text-sm tracking-widest uppercase transition-all duration-300 hover:bg-opacity-90 active:scale-95 shadow-lg" data-purpose="primary-action-button" id="get-started-btn">
+        Get Started
+      </button>
+<!-- Subtle login link for returning users -->
+<button class="mt-6 text-xs font-sans tracking-wide text-muted-charcoal opacity-40 uppercase hover:opacity-100 transition-opacity">
+        Already have an account? Sign In
+      </button>
+</div>
+</footer>
+<!-- END: Content and Action Section -->
+</body></html>
